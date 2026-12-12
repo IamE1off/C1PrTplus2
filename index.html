@@ -1,225 +1,1124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>C1 Advanced – Reading & Use of English · Test 1</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],serif:['Lora','Georgia','serif']},colors:{brand:{50:'#f0f7ff',100:'#e0effe',500:'#2563eb',600:'#1d4ed8',700:'#1e40af',900:'#1e3a8a'}}}}}</script>
-<style>
-::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:#f1f5f9;border-radius:9999px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px}
-.v{border-bottom:2px dotted #f59e0b;background:#fffbeb;cursor:pointer;border-radius:3px;padding:0 1px}.v:hover{background:#fde68a}
-.gap{display:inline-block;min-width:2.4rem;text-align:center;font:600 12px Inter,sans-serif;background:#e0effe;color:#1e40af;border:1px solid #93c5fd;border-radius:6px;padding:0 6px}
-.gap.ok{background:#d1fae5;color:#065f46;border-color:#6ee7b7}.gap.no{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
-.gb{font-family:Inter,sans-serif;font-size:14px;background:#f0f7ff;border:1px dashed #93c5fd;border-radius:10px;padding:10px 12px;color:#1e40af}
-.gb.ok{background:#ecfdf5;border-color:#6ee7b7;color:#1f2937;font-family:Lora,serif;font-size:15px}.gb.no{background:#fef2f2;border-color:#fca5a5;color:#1f2937;font-family:Lora,serif;font-size:15px}
-.pc{cursor:grab;transition:.15s}.pc:active{cursor:grabbing}.pc.used{opacity:.3}.pc.sel{outline:3px solid #2563eb}.gb.over{outline:3px solid #2563eb;background:#dbeafe}.gb[draggable=true]{cursor:grab}
-.kw{font:700 11px Inter,sans-serif;color:#7c3aed;letter-spacing:.04em}
-</style>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
-<header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
- <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-  <div class="flex items-center gap-3">
-   <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">C1</div>
-   <div><h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">C1 Advanced · Reading & Use of English</h1>
-   <p class="text-xs text-slate-500">Test 1 · 8 parts · Questions 1–56 · Tap <span class="v">underlined words</span> for help</p></div>
-  </div>
-  <div class="flex items-center gap-2 sm:gap-3">
-   <div class="bg-slate-100 rounded-xl px-3 py-1.5 flex items-center gap-3 border border-slate-200">
-    <div><div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Time</div><div id="timer" class="text-sm font-bold tabular-nums">90:00</div></div>
-    <button id="tbtn" onclick="tog()" class="px-2 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold">▶ Start</button>
-    <div class="h-6 w-px bg-slate-300"></div>
-    <div><div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Answered</div><div class="text-sm font-bold"><span id="ans">0</span> / 56</div></div>
-    <div class="h-6 w-px bg-slate-300"></div>
-    <div><div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Score</div><div id="sc" class="text-sm font-bold text-brand-600">0 / 78</div></div>
-   </div>
-   <button onclick="modal(1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium">📊 <span class="hidden sm:inline">Score summary</span></button>
-  </div>
-  <div id="tabs" class="w-full flex gap-1.5 overflow-x-auto pt-2.5 border-t border-slate-100"></div>
- </div>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C1 Advanced – Reading & Use of English · Test 1</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Lora", "Georgia", "serif"],
+            },
+            colors: {
+              brand: {
+                50: "#f0f7ff",
+                100: "#e0effe",
+                500: "#2563eb",
+                600: "#1d4ed8",
+                700: "#1e40af",
+                900: "#1e3a8a",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+      .v {
+        border-bottom: 2px dotted #f59e0b;
+        background: #fffbeb;
+        cursor: pointer;
+        border-radius: 3px;
+        padding: 0 1px;
+      }
+      .v:hover {
+        background: #fde68a;
+      }
+      .gap {
+        display: inline-block;
+        min-width: 2.4rem;
+        text-align: center;
+        font:
+          600 12px Inter,
+          sans-serif;
+        background: #e0effe;
+        color: #1e40af;
+        border: 1px solid #93c5fd;
+        border-radius: 6px;
+        padding: 0 6px;
+      }
+      .gap.ok {
+        background: #d1fae5;
+        color: #065f46;
+        border-color: #6ee7b7;
+      }
+      .gap.no {
+        background: #fee2e2;
+        color: #991b1b;
+        border-color: #fca5a5;
+      }
+      .gb {
+        font-family: Inter, sans-serif;
+        font-size: 14px;
+        background: #f0f7ff;
+        border: 1px dashed #93c5fd;
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: #1e40af;
+      }
+      .gb.ok {
+        background: #ecfdf5;
+        border-color: #6ee7b7;
+        color: #1f2937;
+        font-family: Lora, serif;
+        font-size: 15px;
+      }
+      .gb.no {
+        background: #fef2f2;
+        border-color: #fca5a5;
+        color: #1f2937;
+        font-family: Lora, serif;
+        font-size: 15px;
+      }
+      .pc {
+        cursor: grab;
+        transition: 0.15s;
+      }
+      .pc:active {
+        cursor: grabbing;
+      }
+      .pc.used {
+        opacity: 0.3;
+      }
+      .pc.sel {
+        outline: 3px solid #2563eb;
+      }
+      .gb.over {
+        outline: 3px solid #2563eb;
+        background: #dbeafe;
+      }
+      .gb[draggable="true"] {
+        cursor: grab;
+      }
+      .kw {
+        font:
+          700 11px Inter,
+          sans-serif;
+        color: #7c3aed;
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <header
+      class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0"
+          >
+            C1
+          </div>
+          <div>
+            <h1
+              class="text-base sm:text-lg font-bold text-slate-900 leading-tight"
+            >
+              C1 Advanced · Reading & Use of English
+            </h1>
+            <p class="text-xs text-slate-500">
+              Test 1 · 8 parts · Questions 1–56 · Tap
+              <span class="v">underlined words</span> for help
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div
+            class="bg-slate-100 rounded-xl px-3 py-1.5 flex items-center gap-3 border border-slate-200"
+          >
+            <div>
+              <div
+                class="text-[11px] uppercase tracking-wider font-semibold text-slate-500"
+              >
+                Time
+              </div>
+              <div id="timer" class="text-sm font-bold tabular-nums">90:00</div>
+            </div>
+            <button
+              id="tbtn"
+              onclick="tog()"
+              class="px-2 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold"
+            >
+              ▶ Start
+            </button>
+            <div class="h-6 w-px bg-slate-300"></div>
+            <div>
+              <div
+                class="text-[11px] uppercase tracking-wider font-semibold text-slate-500"
+              >
+                Answered
+              </div>
+              <div class="text-sm font-bold"><span id="ans">0</span> / 56</div>
+            </div>
+            <div class="h-6 w-px bg-slate-300"></div>
+            <div>
+              <div
+                class="text-[11px] uppercase tracking-wider font-semibold text-slate-500"
+              >
+                Score
+              </div>
+              <div id="sc" class="text-sm font-bold text-brand-600">0 / 78</div>
+            </div>
+          </div>
+          <button
+            onclick="modal(1)"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium"
+          >
+            📊 <span class="hidden sm:inline">Score summary</span>
+          </button>
+        </div>
+        <div
+          id="tabs"
+          class="w-full flex gap-1.5 overflow-x-auto pt-2.5 border-t border-slate-100"
+        ></div>
+      </div>
+    </header>
 
-<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4">
- <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-  <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-[140px] lg:max-h-[calc(100vh-156px)]">
-   <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
-    <div><span id="plabel" class="text-[11px] font-bold uppercase tracking-wider text-brand-600"></span><h2 id="ptitle" class="text-base sm:text-lg font-bold font-serif"></h2></div>
-    <span id="pkind" class="text-xs font-medium px-2.5 py-1 rounded-lg"></span>
-   </div>
-   <div id="passage" class="p-4 sm:p-6 overflow-y-auto space-y-4 font-serif leading-relaxed text-[16px]"></div>
-  </section>
-  <section class="lg:col-span-6 space-y-4 pb-12">
-   <div id="instr" class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-sm text-brand-900"></div>
-   <div id="extra"></div>
-   <div id="qs" class="space-y-4"></div>
-   <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-    <div class="flex gap-2">
-     <button onclick="submitPart()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">✓ Submit part & show answers</button>
-     
-    </div><div id="next"></div><div id="submsg" class="w-full"></div>
-   </div>
-  </section>
- </div>
-</main>
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section
+          class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col lg:sticky lg:top-[140px] lg:max-h-[calc(100vh-156px)]"
+        >
+          <div
+            class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0"
+          >
+            <div>
+              <span
+                id="plabel"
+                class="text-[11px] font-bold uppercase tracking-wider text-brand-600"
+              ></span>
+              <h2
+                id="ptitle"
+                class="text-base sm:text-lg font-bold font-serif"
+              ></h2>
+            </div>
+            <span
+              id="pkind"
+              class="text-xs font-medium px-2.5 py-1 rounded-lg"
+            ></span>
+          </div>
+          <div
+            id="passage"
+            class="p-4 sm:p-6 overflow-y-auto space-y-4 font-serif leading-relaxed text-[16px]"
+          ></div>
+        </section>
+        <section class="lg:col-span-6 space-y-4 pb-12">
+          <div
+            id="instr"
+            class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-sm text-brand-900"
+          ></div>
+          <div id="extra"></div>
+          <div id="qs" class="space-y-4"></div>
+          <div
+            class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3"
+          >
+            <div class="flex gap-2">
+              <button
+                onclick="submitPart()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold"
+              >
+                ✓ Submit part & show answers
+              </button>
+            </div>
+            <div id="next"></div>
+            <div id="submsg" class="w-full"></div>
+          </div>
+        </section>
+      </div>
+    </main>
 
-<div id="gate" class="fixed inset-0 z-[60] bg-slate-900/70 flex items-center justify-center p-4">
- <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
-  <div class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl mb-3">C1</div>
-  <h2 class="text-xl font-bold">C1 Advanced · Reading & Use of English</h2>
-  <p class="text-sm text-slate-600 mt-1">Test 1 · 90 minutes · 56 questions. Type your name to begin – the timer starts when you press Start. Each part can be submitted <b>once</b>; your teacher receives your scores.</p>
-  <input id="gname" onkeydown="if(event.key==='Enter')startTest()" placeholder="Your full name" class="mt-4 w-full border-2 border-slate-300 focus:border-brand-500 outline-none rounded-xl px-3 py-2.5">
-  <div id="ghint" class="text-sm text-rose-600 mt-1 min-h-[1.25rem]"></div>
-  <button onclick="startTest()" class="mt-2 w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold">Start test</button>
-  <p id="gwarn" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-3">⚠ Teacher: set RESULT_URL in this file – marking will not work until you do.</p>
- </div>
-</div>
-<div id="vp" class="fixed z-50 hidden max-w-xs bg-slate-900 text-white rounded-2xl shadow-xl p-3 text-sm"></div>
-<div id="modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
- <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-  <div class="px-6 py-4 bg-slate-50 border-b flex items-center justify-between"><h3 class="text-lg font-bold">Score summary</h3><button onclick="modal(0)" class="w-8 h-8 rounded-full bg-slate-200 font-bold">✕</button></div>
-  <div id="mbody" class="p-6"></div>
- </div>
-</div>
+    <div
+      id="gate"
+      class="fixed inset-0 z-[60] bg-slate-900/70 flex items-center justify-center p-4"
+    >
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+        <div
+          class="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl mb-3"
+        >
+          C1
+        </div>
+        <h2 class="text-xl font-bold">
+          C1 Advanced · Reading & Use of English
+        </h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Test 1 · 90 minutes · 56 questions. Type your name to begin – the
+          timer starts when you press Start. Each part can be submitted
+          <b>once</b>; your teacher receives your scores.
+        </p>
+        <input
+          id="gname"
+          onkeydown="if (event.key === 'Enter') startTest();"
+          placeholder="Your full name"
+          class="mt-4 w-full border-2 border-slate-300 focus:border-brand-500 outline-none rounded-xl px-3 py-2.5"
+        />
+        <div
+          id="ghint"
+          class="text-sm text-rose-600 mt-1 min-h-[1.25rem]"
+        ></div>
+        <button
+          onclick="startTest()"
+          class="mt-2 w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold"
+        >
+          Start test
+        </button>
+        <p
+          id="gwarn"
+          class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-3"
+        >
+          ⚠ Teacher: set RESULT_URL in this file – marking will not work until
+          you do.
+        </p>
+      </div>
+    </div>
+    <div
+      id="wait"
+      class="fixed inset-0 z-[70] hidden bg-slate-900/75 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center"
+      >
+        <div
+          id="wspin"
+          class="mx-auto mb-4 w-12 h-12 rounded-full border-4 border-brand-100 border-t-brand-600 animate-spin"
+        ></div>
+        <h3 id="wtitle" class="text-lg font-bold mb-2">
+          Marking your answers…
+        </h3>
+        <p id="wtxt" class="text-sm text-slate-700"></p>
+        <button
+          id="wok"
+          onclick="wait(0)"
+          class="hidden mt-4 px-5 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+    <div
+      id="vp"
+      class="fixed z-50 hidden max-w-xs bg-slate-900 text-white rounded-2xl shadow-xl p-3 text-sm"
+    ></div>
+    <div
+      id="modal"
+      class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+      >
+        <div
+          class="px-6 py-4 bg-slate-50 border-b flex items-center justify-between"
+        >
+          <h3 class="text-lg font-bold">Score summary</h3>
+          <button
+            onclick="modal(0)"
+            class="w-8 h-8 rounded-full bg-slate-200 font-bold"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="mbody" class="p-6"></div>
+      </div>
+    </div>
 
-<script>
-// ---------- DATA (texts and tasks from the attached PDF, Test 1) ----------
-const L='ABCDEFG';
-const P=[{"n": 1, "k": "R", "pts": 1, "title": "The Mysterious Isle", "type": "mc", "ins": "<b>Part 1 · Multiple-choice cloze.</b> For questions 1–8, decide which answer (A, B, C or D) best fits each gap. Example (0): <b>A hit</b>.", "txt": "In the early morning of 23 January, 2009, the most powerful [[storm|strong wind and rain|A storm hit the coast.]] for a decade <b>hit</b> western France. With wind speeds in {1} of 120 miles per hour, it [[flattened|made completely flat|The wind flattened the trees.]] forests, {2} down power lines and caused massive [[destruction|great damage|The fire caused destruction.]] to buildings and roads. But it also left behind an [[extraordinary|very unusual and special|an extraordinary talent]] creation. Seven miles out to sea at the {3} where the Atlantic Ocean meets the [[estuary|wide part of a river where it meets the sea|The estuary is full of birds.]] of the River Gironde, a small island had {4} out of the water. Locals soon gave it the name The Mysterious Isle. What was so remarkable, {5} its sudden [[apparition|sudden appearance of something|the apparition of a ghost]], was the fact that the island {6} [[intact|not damaged; complete|The box arrived intact.]] in what is often quite a [[hostile|unfriendly; dangerous|a hostile environment]] sea environment. It could well become a permanent {7}.\n\nScientists quickly realised that the island’s appearance {8} a unique opportunity to study the creation and development of a new [[ecosystem|animals, plants and their environment together|a fragile ecosystem]]. Within months, it had been [[colonised|settled in by living things|Ants colonised the garden.]] by seabirds, insects and vegetation.", "qs": [{"n": 1, "o": ["surplus", "advance", "excess", "put"]}, {"n": 2, "o": ["fetched", "brought", "carried", "sent"]}, {"n": 3, "o": ["scene", "mark", "stage", "point"]}, {"n": 4, "o": ["risen", "grown", "lifted", "surfaced"]}, {"n": 5, "o": ["in spite of", "instead of", "apart from", "on account of"]}, {"n": 6, "o": ["prolonged", "remained", "resided", "persevered"]}, {"n": 7, "o": ["item", "issue", "matter", "feature"]}, {"n": 8, "o": ["delivered", "awarded", "proposed", "offered"]}]}, {"n": 2, "k": "U", "pts": 1, "title": "Choosing Binoculars", "type": "txt", "ins": "<b>Part 2 · Open cloze.</b> For questions 9–16, think of the word which best fits each gap. Use only <b>ONE</b> word. Example (0): <b>GREAT</b>.", "txt": "For independent travellers, a good pair of [[binoculars|a tool with two lenses for seeing far away|We watched the birds with binoculars.]] often represents an essential piece of kit. Unless you’re planning to do a <b>great</b> deal of bird-watching or other specialist activities, however, there’s no need to [[invest|spend money to get something useful|invest in a good camera]] {9} a full-size pair. Compact binoculars are fine when {10} comes to general all-purpose viewing in good light. What’s {11}, they are certainly easier to carry round.\n\nEveryone has {12} own idea of what makes a comfortable pair of binoculars. When you’re considering {13} of the many brands and models on the market you should choose, don’t base your decision on price alone. A better idea {14} to pop down to your local photographic store and {15} those that fall within your price range a test run.\n\n{16} you might like the look of a particular pair, you may not find the handling and viewing position comfortable. Finally, make sure the binoculars come with a decent case and a comfortable neck strap. These details can make all the difference when you’re out in the field.", "qs": [{"n": 9}, {"n": 10}, {"n": 11}, {"n": 12}, {"n": 13}, {"n": 14}, {"n": 15}, {"n": 16}]}, {"n": 3, "k": "U", "pts": 1, "title": "The Inventor of the Bar Code", "type": "txt", "ins": "<b>Part 3 · Word formation.</b> For questions 17–24, use the word in CAPITALS to form a word that fits in the gap. Example (0): DAY → <b>DAILY</b>.", "txt": "Although you may never have heard of Joe Woodland, you almost certainly use his [[invention|a new thing someone has made|The telephone was a great invention.]] on a <b>daily</b> basis. For Joe was the man who came up with the idea of the bar code – that little box containing parallel lines of {17|REGULAR} width and {18|LONG} that you find on the packaging of most products that are offered for sale at retail {19|LET} world wide. Joe Woodland actually invented the bar code way back in 1949, when the manager of a supermarket in Philadelphia asked him to design an electronic {20|CHECK} system which would be both simple and [[effective|working well; giving the result you want|an effective medicine]]. The purpose of the bar code is to store {21|CODED} information about the product, which {22|POTENTIAL} speeds up the process of recording sales and [[restocking|filling shelves with new goods|restocking the fridge]] the shelves. The idea was way ahead of its time however, and didn’t find any immediate practical {23|APPLY}. It was the {24|ARRIVE} of laser gun technology decades later which allowed Joe’s invention to come into everyday use.", "qs": [{"n": 17, "kw": "REGULAR"}, {"n": 18, "kw": "LONG"}, {"n": 19, "kw": "LET"}, {"n": 20, "kw": "CHECK"}, {"n": 21, "kw": "CODED"}, {"n": 22, "kw": "POTENTIAL"}, {"n": 23, "kw": "APPLY"}, {"n": 24, "kw": "ARRIVE"}]}, {"n": 4, "k": "U", "pts": 2, "title": "Key word transformations", "type": "tf", "ins": "<b>Part 4 · Key word transformation.</b> For questions 25–30, complete the second sentence so it means the same as the first. Use the word given – <b>do not change it</b>. Use between <b>three and six</b> words, including the word given. Example (0): <i>Chloe <u>insisted on having</u> a mushroom topping when she ate a pizza.</i>", "txt": "<div class=\"font-sans text-sm text-slate-600 space-y-3\"><p>This part has no reading text. Work on the right.</p><div class=\"bg-amber-50 border border-amber-200 rounded-xl p-3\"><b>Example</b><br>Chloe would only eat a pizza if she could have a mushroom topping.<br><span class=\"kw\">ON</span><br>Chloe ……… a mushroom topping when she ate a pizza.<br><b>→ insisted on having</b></div><p><b>Tips:</b> keep the key word exactly as it is · count your words (3–6) · check grammar and meaning · contractions count as two words.</p></div>", "qs": [{"n": 25, "s1": "We were late arriving at the cinema and so missed the start of the film.", "kw": "BY", "s2": "The film had ___ we arrived at the cinema."}, {"n": 26, "s1": "Simon found the recipe book very hard to follow.", "kw": "DIFFICULTY", "s2": "Simon ___ in following the recipe book."}, {"n": 27, "s1": "The ice-skater performed faultlessly and received full marks.", "kw": "GAVE", "s2": "The ice-skater ___ and received full marks."}, {"n": 28, "s1": "I was just about to call you to see what time you were coming.", "kw": "POINT", "s2": "I ___ you to see what time you were coming."}, {"n": 29, "s1": "Harry was disappointed to hear the news that the match had been cancelled.", "kw": "CAME", "s2": "News of the cancellation of the match ___ to Harry."}, {"n": 30, "s1": "At this time of year, the area is often affected by violent storms.", "kw": "FEELS", "s2": "At this time of year, the area often ___ violent storms."}]}, {"n": 5, "k": "R", "pts": 2, "title": "Is the internet making us stupid?", "type": "mc", "ins": "<b>Part 5 · Multiple choice.</b> Read the article about the effects of digital media on people’s minds. For questions 31–36, choose the answer (A, B, C or D) which fits best.", "txt": "In an article in <i>Science</i>, Patricia Greenfield, a developmental psychologist who runs UCLA’s Children’s Digital Media Center, [[reviewed|looked at carefully to judge|She reviewed the new film.]] dozens of studies on how different media technologies influence our [[cognitive|connected with thinking and understanding|cognitive skills]] abilities. Some of the studies indicated that certain computer tasks, like playing video games, increase the speed at which people can shift their focus among icons and other images on screens. Other studies, however, found that such rapid shifts in focus, even if performed [[adeptly|in a skilful way|She played adeptly.]], result in less [[rigorous|careful and exact|rigorous thinking]] and ‘more automatic’ thinking.\n\nIn one experiment at an American university, half a class of students was allowed to use internet-connected laptops during a lecture, while the other half had to keep their computers shut. Those who browsed the web performed much worse on a subsequent test of how well they [[retained|kept in the memory|retained the information]] the lecture’s content. Earlier experiments revealed that as the number of links in an online document goes up, reading [[comprehension|understanding of what you read|a comprehension test]] falls, and as more types of information are placed on a screen, we remember less of what we see.\n\nGreenfield concluded that ‘every medium develops some cognitive skills at the expense of others’. Our growing use of screen-based media, she said, has strengthened visual-spatial intelligence, which can strengthen the ability to do jobs that involve keeping track of lots of rapidly changing signals, like piloting a plane or monitoring a patient during surgery. However, that has been accompanied by ‘new weaknesses in higher-order cognitive processes’, including ‘abstract vocabulary, mindfulness, reflection, inductive problem-solving, critical thinking and imagination’. We’re becoming, in a word, [[shallower|less deep; less serious in thought|shallow ideas]].\n\nStudies of our behaviour online support this conclusion. German researchers found that web browsers usually spend less than ten seconds looking at a page. Even people doing academic research online tend to ‘bounce’ rapidly between documents, rarely reading more than a page or two, according to a University College London study. Such mental juggling takes a big toll. In a recent experiment at Stanford University, researchers gave various cognitive tests to 49 people who do a lot of media multitasking and 52 people who multitask much less frequently. The heavy multitaskers performed poorly on all the tests. They were more easily distracted, had less control over their attention, and were much less able to distinguish important information from [[trivia|small, unimportant facts|quiz trivia]]. The researchers were surprised by the results. They expected the intensive multitaskers to have gained some mental advantages. That wasn’t the case, though. In fact, the multitaskers weren’t even good at multitasking. ‘Everything distracts them,’ said Clifford Nass, one of the researchers.\n\nIt would be one thing if the ill effects went away as soon as we turned off our computers and mobiles, but they don’t. The cellular structure of the human brain, scientists have discovered, adapts readily to the tools we use to find, store and share information. By changing our habits of mind, each new technology strengthens certain neural pathways and weakens others. The alterations shape the way we think even when we’re not using the technology. The pioneering neuroscientist Michael Merzenich believes our brains are being ‘massively remodelled’ by our ever-intensifying use of the web and related media. In 2009, he said that he was [[profoundly|very deeply; very strongly|profoundly shocked]] worried about the cognitive consequences of the constant distractions and interruptions the internet [[bombards|attacks again and again|The news bombards us.]] us with. The long-term effect on the quality of our intellectual lives, he said, could be ‘deadly’.\n\nNot all distractions are bad. As most of us know, if we concentrate too intensively on a tough problem, we can get stuck in a mental [[rut|a boring situation you cannot get out of|stuck in a rut]]. However, if we let the problem sit unattended for a time, we often return to it with a fresh perspective and a burst of creativity. Research by Dutch psychologist Ap Dijksterhuis indicates that such breaks in our attention give our unconscious mind time to [[grapple|try hard to deal with a difficult problem|grapple with a problem]] with a problem, bringing to bear information and cognitive processes unavailable to conscious [[deliberation|careful thinking before deciding|after long deliberation]]. We usually make better decisions, his experiments reveal, if we shift our attention away from a mental challenge for a time.\n\nBut Dijksterhuis’s work also shows that our unconscious thought processes don’t engage with a problem until we’ve clearly and consciously defined what the problem is. If we don’t have a particular goal in mind, he writes, ‘unconscious thought does not occur’. The constant distractedness that the Net encourages is very different from the kind of temporary, purposeful [[diversion|something that takes your attention away|a diversion from work]] of our mind that refreshes our thinking. What we seem to be [[sacrificing|giving up something important for something else|sacrificing sleep]] in our surfing and searching is our capacity to engage in the quieter, attentive modes of thought that [[underpin|support; form the base of|Trust underpins friendship.]] contemplation, reflection and [[introspection|looking at your own thoughts and feelings|time for introspection]].", "qs": [{"n": 31, "q": "What do we learn about Patricia Greenfield’s research in the first paragraph?", "o": ["It focused on problems resulting from use of media technologies.", "It did not produce consistent patterns in connection with computer use.", "It involved collating the results of work done by other people.", "It highlighted differences between people when using computers."]}, {"n": 32, "q": "Two of the experiments mentioned in the second paragraph concerned", "o": ["the amount of attention people pay to what they see on computers.", "the connection between computer use and memory.", "the use and non-use of computers for studying.", "changes that happen if people’s computer use increases."]}, {"n": 33, "q": "One of Greenfield’s conclusions was that", "o": ["certain claims about the advantages of computer use are false.", "computer use has reduced a large number of mental abilities.", "people do not care about the effects of computer use on their minds.", "too much emphasis has been placed on the benefits of computer use."]}, {"n": 34, "q": "One of the pieces of research mentioned in the fourth paragraph indicated that", "o": ["some people are better at multitasking than others.", "‘mental juggling’ increases the mental abilities of only a few people.", "beliefs about the effectiveness of multitasking are false.", "people read online material less carefully than other material."]}, {"n": 35, "q": "What is the writer’s purpose in the fifth paragraph?", "o": ["to advise on how to avoid the bad effects of new media technology", "to present opposing views on the consequences of use of new media technology", "to warn about the damage done by use of new media technology", "to summarise the findings of the previously-mentioned research"]}, {"n": 36, "q": "The writer mentions Ap Dijksterhuis’s research in order to make the point that", "o": ["not all research supports beliefs about the dangers of computer use.", "the mind functions in ways that computers cannot.", "problem-solving can involve very complex mental processes.", "uninterrupted concentration on something is not always a good thing."]}]}, {"n": 6, "k": "R", "pts": 2, "title": "The Pinnacle", "type": "sel", "L": "ABCD", "ins": "<b>Part 6 · Cross-text matching.</b> Four writers give their opinions about the city’s newest high-rise building. For questions 37–40, choose from the extracts A–D. You can use a letter more than once.", "txt": "# A\nInhabitants of our capital city rarely get excited about modern architecture, only really sitting up and taking notice when new structures reach out above the neighbouring [[roofline|the shape made by the tops of buildings|a city roofline]] and [[pierce|go through; cut into|The tower pierces the clouds.]] the horizon. So it is with the Pinnacle – the country’s tallest new office block which is nearing completion. It seems that, in the world of high-rise architecture, no sooner has a dizzying new height been achieved than work starts on the next [[contender|a person or thing competing to win|a contender for the title]] for that particular crown. By all accounts, however, the height and scale of the Pinnacle will take some beating, and the same can be said for its [[aesthetic|connected with beauty and appearance|aesthetic value]] impact. Shaped like a tall elegant pyramid, the building seems set to become a mainstay on the itinerary of visitors to the city, who will be unable to resist its photographic opportunities. Located in the unfashionable east of the city, the building will also bring work and development to an area that has long been in need of it.\n\n# B\nThough not yet finished, the Pinnacle’s [[intrusion|coming into a place where it is not wanted|an intrusion on privacy]] into our horizon ensures that most citizens are ready to offer opinions about it long before we’ve had the chance to work in its offices, sleep in its hotel, or visit the viewing gallery at the top. There is something about tall buildings that attracts us, as is witnessed by the queues of day trippers eagerly awaiting their chance to ride to the top of the city’s current tallest building on the other side of the river. Some have questioned the Pinnacle’s location in an otherwise undeveloped quarter, [[dwarfing|making something look very small|The giant dwarfs the child.]] as it does the eighteenth-century houses below it. But I would disagree. The graceful structure blends in remarkably well with its immediate environment, and local people have benefited from the improved public transport links that have been put in place as a result of the project.\n\n# C\nWonderfully designed it may be, but the Pinnacle is hardly a thing of beauty. More important, however, is the wider [[significance|importance; meaning|of great significance]] of the project. It’s a fool who argues that a city should not grow, should be preserved as a historic monument for the benefit of the tourist industry, but to look upon the Pinnacle is to see a monumental reminder that most citizens have no stake in the way their environment is changing. There’s no doubt it stands to [[regenerate|make a place new and active again|regenerate the old docks]] a rather run down part of the city, but how keen are the local residents on having this monstrous structure spring up literally on their doorstep? The central business district, already the site of other high-rise structures, could surely have accommodated the intrusion more easily.\n\n# D\nDespite our fascination with the rather [[brutal|very strong and unpleasant|a brutal design]] visual impact the new structure has on its surroundings, it is the wider impact of the Pinnacle that may prove to be its greatest [[legacy|something that remains after someone or something has gone|a legacy for the future]]. And it’s a legacy that may endure beyond the building’s inevitably short-lived reign as the city’s tallest structure. So many people will work in the building that the city’s public transport network has had to be radically rethought in order to accommodate it, a move which will benefit commuters and locals alike for years to come, even if they never go up the tower itself. This is why the decision to build the structure in a forgotten corner of the city, originally perceived as rather unwise, has proved a stroke of genius. There can be little doubt that visitors to the city will be drawn to the east bank by the building, not only for the experience of riding in its high-speed lifts, but for the fine view of the city’s other skyscrapers that can be gained from the viewing terrace on the roof.", "qs": [{"n": 37, "q": "Which writer supports the opinion put forward in Extract A about the appearance of the building?"}, {"n": 38, "q": "Which writer expresses the same view as Extract D regarding the probable role of the building as a tourist attraction?"}, {"n": 39, "q": "Which writer disagrees with Extract D about how long the building is likely to hold a particular record?"}, {"n": 40, "q": "Which writer puts forward a different view from others about the choice of site for the building?"}]}, {"n": 7, "k": "R", "pts": 2, "title": "Learning to be an action hero", "type": "sel", "L": "ABCDEFG", "ins": "<b>Part 7 · Gapped text.</b> Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph you do not need. <b>Drag each paragraph from the right into a gap in the article on the left</b> (on a phone or tablet: tap a paragraph, then tap a gap). You can drag a placed paragraph to another gap, or back to the list.", "pars": {"A": "‘We’ll just warm up first,’ says Steve as we enter the Muscleworks Gym in East London. Five minutes on the recumbent cycle and I’m thinking this stunt lark is a piece of cake. Then we start some strength work, vital for hanging off helicopters, leaping off walls, etc.", "B": "It’s clear that I have some work to do before I am ready to amaze the world with my dripping physique and daredevil stunts. But I have taken one comforting piece of knowledge from my experience.", "C": "Instead, we work on what he calls our ‘cores’. ‘All powerful movements originate from the centre of the body out, and never from the limbs alone,’ he says. So we’ll be building up the deep stabilising muscles in our trunks, the part of the body from the waist to the neck.", "D": "He reckons anyone can get there with a couple of gym sessions and a couple of runs a week. ‘The key is variety: do as many different types of exercise as possible. Even 20 minutes a day will do.’", "E": "Much to my surprise, I can actually do a few. Then he says innocently: ‘Just raise your legs so they are at 90 degrees to your body.’ Pain, pain, pain. ‘Now open and close your legs in a scissor motion.’ I manage to do that once.", "F": "You may think that this sounds a bit feeble. But I was dangling upside down at the time, suspended from a bar by a pair of gravity boots.", "G": "With feet firmly together, he leaps on, balances himself, leaps off, on, off. For good measure he circuits the gym, leaping from one to another, using his thighs to generate the power to leap and the power to stop himself from falling when he lands. Despite his heavy build, he has the feet of a ballerina."}, "txt": "<i>Alex Benady has a lesson in fitness from a film stuntman.</i>\n\n‘Now see if you can touch your toes,’ says Steve Truglia. As a former Army physical training instructor, he is used to dealing with less than sharp trainees. But how hard can that be? Fifteen seconds of blind [[confusion|a state of not understanding|He looked at the map in confusion.]] ensue before I finally locate my feet. The truth is I can’t reach much past my knees and the effort of doing even that seems to be [[rupturing|breaking or tearing|rupturing a muscle]] my kidneys.\n\n{41}\n\nThese days, Steve is one of Britain’s top stuntmen. You might have seen him in various well-known action movies. Although I have no real desire to enter rooms through the ceiling or drive into walls at high speed like him, I wouldn’t mind looking a bit more like an action hero, so Steve is showing me exactly how he stays ‘stunt fit’. ‘It’s a very particular, very extreme kind of fitness,’ he explains, ‘consisting of [[stamina|the power to keep going for a long time|She has great stamina.]], flexibility, strength and core stability, balance and coordination.’\n\n{42}\n\nRight now, we are working on [[spatial awareness|knowing where your body is in space|good spatial awareness]], a subset of coordination which he says is key to being a stuntman. ‘It’s easy to get [[disorientated|confused about where you are or which way you face|He felt disorientated.]] when you are upside down. But if you have a high fall and you don’t know exactly where your body is, you won’t be able to land safely. If you are lucky, you’ll just end up with some serious injuries.’ From where I’m hanging, that sounds like a pretty positive outcome. Yet it had all started so well.\n\n{43}\n\nHe usually does this at the end of the session. ‘On set, you can guarantee that if you have a big dangerous stunt, you won’t do it until the end of the day, when you are completely [[exhausted|extremely tired|I was exhausted after the run.]]. So I design my training [[regime|a planned programme of exercise or diet|a fitness regime]] to reflect that.’ At first, this part of the session consists of standard strength-building exercises: dips – pushing yourself up and down on the arms of a high chair, for triceps and chest; some bench presses, again for chest; lower back exercises; and curls to build up biceps. Then Steve introduces me to the chinning bar, which involves movements for building strength in your back and arms.\n\n{44}\n\nWe move on to balance and coordination, starting by walking along three-inch-wide bars. Not easy, but do-able. ‘Now turn round,’ says Steve. ‘Not easy and not do-able.’ I fall off. Now he shows me how to jump on to the bar. Guess what? I can’t do that either. Then he points to a two-inch-wide bar at about waist height.\n\n{45}\n\nNow it’s outside for some elementary falls. He shows me how to slap the ground when you land, to earth your kinetic energy. He throws me over his shoulder and I arc gracefully through the air, landing painlessly. But when it’s my turn, I don’t so much throw him as trip him up and he smashes into the ground at my feet, well short of the crash mat. Sorry, Steve.\n\n{46}\n\nAt least I’ll never suffer from an anatomical [[anomaly|something that is not normal|a statistical anomaly]] – which is what happens when your thighs are so massive, the other parts of your anatomy look rather small by comparison.", "qs": [{"n": 41}, {"n": 42}, {"n": 43}, {"n": 44}, {"n": 45}, {"n": 46}]}, {"n": 8, "k": "R", "pts": 1, "title": "The way we worked", "type": "sel", "L": "ABCD", "ins": "<b>Part 8 · Multiple matching.</b> Read the magazine article about jobs in Britain that used to be common but are uncommon now. For questions 47–56, choose from the sections A–D. You can use a section more than once. <b>In connection with which of the jobs are the following mentioned?</b>", "txt": "<i>Britain’s disappearing jobs, and the people keeping them alive.</i>\n\n# A Advertising signwriter\nA couple of years into his career, Wayne Tanswell told his father he was in a dying trade. Having left school in 1980, to train in sign-painting, he then watched as high streets moved to plastic shop-front lettering. ‘But my dad said: “Wait and stick at it; these things will come back. The more technology comes into it, the more you’ll be seen as a [[specialist|an expert in one area|a heart specialist]].”’ He had a lot of [[foresight|the ability to see what will happen in the future|She had the foresight to save money.]].\n\nTechnology has helped Tanswell. Now that his trade has become such a rare one, he is [[summoned|officially called to come|He was summoned to court.]] far from his home, with work ranging from period numerals by the doors of London houses to shop fronts in villages with strict planning restrictions.\n\nSam Roberts curates an online archive, blog and burgeoning maps of hand-painted wall ads. These signs, painted onto brickwork, once kept sign-painters in demand. Their work remains, faded but unmistakable, in many cities. ‘Mention them to people and they’ll look [[quizzical|showing that you are confused or curious|a quizzical look]],’ Roberts says, ‘but next time they see you, they’ll have started to spot them.’\n\n# B Typewriter repairer\nThough a few thousand new electric models are still sold in Britain each year, the typewriter is not what it once was. Search online for a once-[[indispensable|so important that you cannot do without it|an indispensable tool]] brand of correction fluid and the first page of hits will be for something completely different. Search your high street for a typewriter repairman and your chances of a result at all are ribbon-thin.\n\nThere are still a handful of typewriter repair businesses operating in Britain, mostly on the South Coast. They not only serve septuagenarian retirees and technophobes (and diehard novelists who shun PCs), but are also approached by people weaned on digital keyboards who see typewriters as relics of a distant past.\n\nIn 1986, George Blackman set up an equipment and typewriter repair shop. He trained on the old manual machines and Blackman’s employees still find themselves working on those beautiful, [[formidably|in a way that is impressively strong or difficult|a formidably tall man]] heavy old machines. ‘It amazes us the price the old manual machines sell for on the internet,’ one explains, and their new buyers want them spruced up when they’ve splashed out. They get the old machines gleaming and operational by raiding the vast collection of spare parts they’ve accumulated over the years (and you can’t buy them any more).\n\n# C Matchgirl\nThere’s a light that never goes out, even if it burns less brightly than it once did. Female match-makers have long been a celebrated part of British labour history. In 1888, thousands of matchgirls at the Bryant and May factory in London famously went on strike to protest over conditions. Over subsequent decades, the long hours, tiny pay packets and exposure to toxic chemicals were addressed before the industry largely [[relocated|moved to a different place|The firm relocated to Spain.]] its production to other countries where labour was cheaper.\n\nToday, there are still female match-makers in Britain – in Bristol, at the country’s last match factory, Octavius Hunt. The company long ago [[diversified|began to make a wider range of things|The shop diversified into gifts.]] into other products but still makes matches. Its commercial director, Kerry Healey, says that the majority of staff are still female. ‘Matches are a small part of our business, but an important one. Depending on the size of orders, we have between two and 12 people working in the department, of which two are men – so it’s still mainly female.’\n\n# D Lacquerer\nSince the first pieces of Oriental [[lacquer|a hard shiny paint put on wood]] work arrived on the Continent in the seventeenth century, European craftsmen have attempted to [[replicate|copy exactly|replicate a painting]] the incredible effects of this time-consuming process. But by the 1920s, chemical [[shortcuts|quicker ways of doing something|take a shortcut]] had been developed to replace the Japanese approach of applying, sanding and polishing numerous layers of paint.\n\nToday, there are only a handful of traditional lacquerers. Pedro da Costa Felgueiras, who runs the London Lacquer Studios, has been the capital’s go-to guy for authentic lacquer work and period pigments for over a decade. In a world where even ‘most paints are just plastic and dye’, he’s called in to provide historically accurate colours for walls and furniture from the Seventeenth to the Nineteenth century and to lacquer new things the old way, with 30 or 40 coats of paint, each being left to dry and then being polished before the next. ‘I remember a friend once telling me to be careful with my recipes as someone might steal and use them,’ he recalls. ‘My answer was: even if I show them how to do it, no one wants to.’", "qs": [{"n": 47, "q": "how hard it can be to find someone who does this job"}, {"n": 48, "q": "a significant event involving people doing this job"}, {"n": 49, "q": "the kind of people who need this kind of expertise"}, {"n": 50, "q": "a comment on how little interest there is now in this kind of work"}, {"n": 51, "q": "improvements that were made for people doing this job"}, {"n": 52, "q": "a prediction that proved to be accurate"}, {"n": 53, "q": "the kind of people still doing this job"}, {"n": 54, "q": "a positive result of not many people doing this job anymore"}, {"n": 55, "q": "something that people doing the job now find surprising"}, {"n": 56, "q": "the reason why this job is no longer common in Britain but exists elsewhere"}]}];
-// ---------- TEACHER SETTINGS ----------
-// Paste your Google Apps Script web-app URL between the quotes. It marks answers and stores results; the answer key is NOT in this file.
-const RESULT_URL='https://script.google.com/macros/s/AKfycbyPklASec2fYjhTShQvyTKYNZ3-AuptxQfR-dBdZDP-gsVp8ada0wtK41o1tzJoZJ4h1w/exec';
+    <script>
+      // ---------- DATA (texts and tasks from the attached PDF, Test 1) ----------
+      const L = "ABCDEFG";
+      const P = [
+        {
+          n: 1,
+          k: "R",
+          pts: 1,
+          title: "The Mysterious Isle",
+          type: "mc",
+          ins: "<b>Part 1 · Multiple-choice cloze.</b> For questions 1–8, decide which answer (A, B, C or D) best fits each gap. Example (0): <b>A hit</b>.",
+          txt: "In the early morning of 23 January, 2009, the most powerful [[storm|strong wind and rain|A storm hit the coast.]] for a decade <b>hit</b> western France. With wind speeds in {1} of 120 miles per hour, it [[flattened|made completely flat|The wind flattened the trees.]] forests, {2} down power lines and caused massive [[destruction|great damage|The fire caused destruction.]] to buildings and roads. But it also left behind an [[extraordinary|very unusual and special|an extraordinary talent]] creation. Seven miles out to sea at the {3} where the Atlantic Ocean meets the [[estuary|wide part of a river where it meets the sea|The estuary is full of birds.]] of the River Gironde, a small island had {4} out of the water. Locals soon gave it the name The Mysterious Isle. What was so remarkable, {5} its sudden [[apparition|sudden appearance of something|the apparition of a ghost]], was the fact that the island {6} [[intact|not damaged; complete|The box arrived intact.]] in what is often quite a [[hostile|unfriendly; dangerous|a hostile environment]] sea environment. It could well become a permanent {7}.\n\nScientists quickly realised that the island’s appearance {8} a unique opportunity to study the creation and development of a new [[ecosystem|animals, plants and their environment together|a fragile ecosystem]]. Within months, it had been [[colonised|settled in by living things|Ants colonised the garden.]] by seabirds, insects and vegetation.",
+          qs: [
+            { n: 1, o: ["surplus", "advance", "excess", "put"] },
+            { n: 2, o: ["fetched", "brought", "carried", "sent"] },
+            { n: 3, o: ["scene", "mark", "stage", "point"] },
+            { n: 4, o: ["risen", "grown", "lifted", "surfaced"] },
+            {
+              n: 5,
+              o: ["in spite of", "instead of", "apart from", "on account of"],
+            },
+            { n: 6, o: ["prolonged", "remained", "resided", "persevered"] },
+            { n: 7, o: ["item", "issue", "matter", "feature"] },
+            { n: 8, o: ["delivered", "awarded", "proposed", "offered"] },
+          ],
+        },
+        {
+          n: 2,
+          k: "U",
+          pts: 1,
+          title: "Choosing Binoculars",
+          type: "txt",
+          ins: "<b>Part 2 · Open cloze.</b> For questions 9–16, think of the word which best fits each gap. Use only <b>ONE</b> word. Example (0): <b>GREAT</b>.",
+          txt: "For independent travellers, a good pair of [[binoculars|a tool with two lenses for seeing far away|We watched the birds with binoculars.]] often represents an essential piece of kit. Unless you’re planning to do a <b>great</b> deal of bird-watching or other specialist activities, however, there’s no need to [[invest|spend money to get something useful|invest in a good camera]] {9} a full-size pair. Compact binoculars are fine when {10} comes to general all-purpose viewing in good light. What’s {11}, they are certainly easier to carry round.\n\nEveryone has {12} own idea of what makes a comfortable pair of binoculars. When you’re considering {13} of the many brands and models on the market you should choose, don’t base your decision on price alone. A better idea {14} to pop down to your local photographic store and {15} those that fall within your price range a test run.\n\n{16} you might like the look of a particular pair, you may not find the handling and viewing position comfortable. Finally, make sure the binoculars come with a decent case and a comfortable neck strap. These details can make all the difference when you’re out in the field.",
+          qs: [
+            { n: 9 },
+            { n: 10 },
+            { n: 11 },
+            { n: 12 },
+            { n: 13 },
+            { n: 14 },
+            { n: 15 },
+            { n: 16 },
+          ],
+        },
+        {
+          n: 3,
+          k: "U",
+          pts: 1,
+          title: "The Inventor of the Bar Code",
+          type: "txt",
+          ins: "<b>Part 3 · Word formation.</b> For questions 17–24, use the word in CAPITALS to form a word that fits in the gap. Example (0): DAY → <b>DAILY</b>.",
+          txt: "Although you may never have heard of Joe Woodland, you almost certainly use his [[invention|a new thing someone has made|The telephone was a great invention.]] on a <b>daily</b> basis. For Joe was the man who came up with the idea of the bar code – that little box containing parallel lines of {17|REGULAR} width and {18|LONG} that you find on the packaging of most products that are offered for sale at retail {19|LET} world wide. Joe Woodland actually invented the bar code way back in 1949, when the manager of a supermarket in Philadelphia asked him to design an electronic {20|CHECK} system which would be both simple and [[effective|working well; giving the result you want|an effective medicine]]. The purpose of the bar code is to store {21|CODED} information about the product, which {22|POTENTIAL} speeds up the process of recording sales and [[restocking|filling shelves with new goods|restocking the fridge]] the shelves. The idea was way ahead of its time however, and didn’t find any immediate practical {23|APPLY}. It was the {24|ARRIVE} of laser gun technology decades later which allowed Joe’s invention to come into everyday use.",
+          qs: [
+            { n: 17, kw: "REGULAR" },
+            { n: 18, kw: "LONG" },
+            { n: 19, kw: "LET" },
+            { n: 20, kw: "CHECK" },
+            { n: 21, kw: "CODED" },
+            { n: 22, kw: "POTENTIAL" },
+            { n: 23, kw: "APPLY" },
+            { n: 24, kw: "ARRIVE" },
+          ],
+        },
+        {
+          n: 4,
+          k: "U",
+          pts: 2,
+          title: "Key word transformations",
+          type: "tf",
+          ins: "<b>Part 4 · Key word transformation.</b> For questions 25–30, complete the second sentence so it means the same as the first. Use the word given – <b>do not change it</b>. Use between <b>three and six</b> words, including the word given. Example (0): <i>Chloe <u>insisted on having</u> a mushroom topping when she ate a pizza.</i>",
+          txt: '<div class="font-sans text-sm text-slate-600 space-y-3"><p>This part has no reading text. Work on the right.</p><div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><b>Example</b><br>Chloe would only eat a pizza if she could have a mushroom topping.<br><span class="kw">ON</span><br>Chloe ……… a mushroom topping when she ate a pizza.<br><b>→ insisted on having</b></div><p><b>Tips:</b> keep the key word exactly as it is · count your words (3–6) · check grammar and meaning · contractions count as two words.</p></div>',
+          qs: [
+            {
+              n: 25,
+              s1: "We were late arriving at the cinema and so missed the start of the film.",
+              kw: "BY",
+              s2: "The film had ___ we arrived at the cinema.",
+            },
+            {
+              n: 26,
+              s1: "Simon found the recipe book very hard to follow.",
+              kw: "DIFFICULTY",
+              s2: "Simon ___ in following the recipe book.",
+            },
+            {
+              n: 27,
+              s1: "The ice-skater performed faultlessly and received full marks.",
+              kw: "GAVE",
+              s2: "The ice-skater ___ and received full marks.",
+            },
+            {
+              n: 28,
+              s1: "I was just about to call you to see what time you were coming.",
+              kw: "POINT",
+              s2: "I ___ you to see what time you were coming.",
+            },
+            {
+              n: 29,
+              s1: "Harry was disappointed to hear the news that the match had been cancelled.",
+              kw: "CAME",
+              s2: "News of the cancellation of the match ___ to Harry.",
+            },
+            {
+              n: 30,
+              s1: "At this time of year, the area is often affected by violent storms.",
+              kw: "FEELS",
+              s2: "At this time of year, the area often ___ violent storms.",
+            },
+          ],
+        },
+        {
+          n: 5,
+          k: "R",
+          pts: 2,
+          title: "Is the internet making us stupid?",
+          type: "mc",
+          ins: "<b>Part 5 · Multiple choice.</b> Read the article about the effects of digital media on people’s minds. For questions 31–36, choose the answer (A, B, C or D) which fits best.",
+          txt: "In an article in <i>Science</i>, Patricia Greenfield, a developmental psychologist who runs UCLA’s Children’s Digital Media Center, [[reviewed|looked at carefully to judge|She reviewed the new film.]] dozens of studies on how different media technologies influence our [[cognitive|connected with thinking and understanding|cognitive skills]] abilities. Some of the studies indicated that certain computer tasks, like playing video games, increase the speed at which people can shift their focus among icons and other images on screens. Other studies, however, found that such rapid shifts in focus, even if performed [[adeptly|in a skilful way|She played adeptly.]], result in less [[rigorous|careful and exact|rigorous thinking]] and ‘more automatic’ thinking.\n\nIn one experiment at an American university, half a class of students was allowed to use internet-connected laptops during a lecture, while the other half had to keep their computers shut. Those who browsed the web performed much worse on a subsequent test of how well they [[retained|kept in the memory|retained the information]] the lecture’s content. Earlier experiments revealed that as the number of links in an online document goes up, reading [[comprehension|understanding of what you read|a comprehension test]] falls, and as more types of information are placed on a screen, we remember less of what we see.\n\nGreenfield concluded that ‘every medium develops some cognitive skills at the expense of others’. Our growing use of screen-based media, she said, has strengthened visual-spatial intelligence, which can strengthen the ability to do jobs that involve keeping track of lots of rapidly changing signals, like piloting a plane or monitoring a patient during surgery. However, that has been accompanied by ‘new weaknesses in higher-order cognitive processes’, including ‘abstract vocabulary, mindfulness, reflection, inductive problem-solving, critical thinking and imagination’. We’re becoming, in a word, [[shallower|less deep; less serious in thought|shallow ideas]].\n\nStudies of our behaviour online support this conclusion. German researchers found that web browsers usually spend less than ten seconds looking at a page. Even people doing academic research online tend to ‘bounce’ rapidly between documents, rarely reading more than a page or two, according to a University College London study. Such mental juggling takes a big toll. In a recent experiment at Stanford University, researchers gave various cognitive tests to 49 people who do a lot of media multitasking and 52 people who multitask much less frequently. The heavy multitaskers performed poorly on all the tests. They were more easily distracted, had less control over their attention, and were much less able to distinguish important information from [[trivia|small, unimportant facts|quiz trivia]]. The researchers were surprised by the results. They expected the intensive multitaskers to have gained some mental advantages. That wasn’t the case, though. In fact, the multitaskers weren’t even good at multitasking. ‘Everything distracts them,’ said Clifford Nass, one of the researchers.\n\nIt would be one thing if the ill effects went away as soon as we turned off our computers and mobiles, but they don’t. The cellular structure of the human brain, scientists have discovered, adapts readily to the tools we use to find, store and share information. By changing our habits of mind, each new technology strengthens certain neural pathways and weakens others. The alterations shape the way we think even when we’re not using the technology. The pioneering neuroscientist Michael Merzenich believes our brains are being ‘massively remodelled’ by our ever-intensifying use of the web and related media. In 2009, he said that he was [[profoundly|very deeply; very strongly|profoundly shocked]] worried about the cognitive consequences of the constant distractions and interruptions the internet [[bombards|attacks again and again|The news bombards us.]] us with. The long-term effect on the quality of our intellectual lives, he said, could be ‘deadly’.\n\nNot all distractions are bad. As most of us know, if we concentrate too intensively on a tough problem, we can get stuck in a mental [[rut|a boring situation you cannot get out of|stuck in a rut]]. However, if we let the problem sit unattended for a time, we often return to it with a fresh perspective and a burst of creativity. Research by Dutch psychologist Ap Dijksterhuis indicates that such breaks in our attention give our unconscious mind time to [[grapple|try hard to deal with a difficult problem|grapple with a problem]] with a problem, bringing to bear information and cognitive processes unavailable to conscious [[deliberation|careful thinking before deciding|after long deliberation]]. We usually make better decisions, his experiments reveal, if we shift our attention away from a mental challenge for a time.\n\nBut Dijksterhuis’s work also shows that our unconscious thought processes don’t engage with a problem until we’ve clearly and consciously defined what the problem is. If we don’t have a particular goal in mind, he writes, ‘unconscious thought does not occur’. The constant distractedness that the Net encourages is very different from the kind of temporary, purposeful [[diversion|something that takes your attention away|a diversion from work]] of our mind that refreshes our thinking. What we seem to be [[sacrificing|giving up something important for something else|sacrificing sleep]] in our surfing and searching is our capacity to engage in the quieter, attentive modes of thought that [[underpin|support; form the base of|Trust underpins friendship.]] contemplation, reflection and [[introspection|looking at your own thoughts and feelings|time for introspection]].",
+          qs: [
+            {
+              n: 31,
+              q: "What do we learn about Patricia Greenfield’s research in the first paragraph?",
+              o: [
+                "It focused on problems resulting from use of media technologies.",
+                "It did not produce consistent patterns in connection with computer use.",
+                "It involved collating the results of work done by other people.",
+                "It highlighted differences between people when using computers.",
+              ],
+            },
+            {
+              n: 32,
+              q: "Two of the experiments mentioned in the second paragraph concerned",
+              o: [
+                "the amount of attention people pay to what they see on computers.",
+                "the connection between computer use and memory.",
+                "the use and non-use of computers for studying.",
+                "changes that happen if people’s computer use increases.",
+              ],
+            },
+            {
+              n: 33,
+              q: "One of Greenfield’s conclusions was that",
+              o: [
+                "certain claims about the advantages of computer use are false.",
+                "computer use has reduced a large number of mental abilities.",
+                "people do not care about the effects of computer use on their minds.",
+                "too much emphasis has been placed on the benefits of computer use.",
+              ],
+            },
+            {
+              n: 34,
+              q: "One of the pieces of research mentioned in the fourth paragraph indicated that",
+              o: [
+                "some people are better at multitasking than others.",
+                "‘mental juggling’ increases the mental abilities of only a few people.",
+                "beliefs about the effectiveness of multitasking are false.",
+                "people read online material less carefully than other material.",
+              ],
+            },
+            {
+              n: 35,
+              q: "What is the writer’s purpose in the fifth paragraph?",
+              o: [
+                "to advise on how to avoid the bad effects of new media technology",
+                "to present opposing views on the consequences of use of new media technology",
+                "to warn about the damage done by use of new media technology",
+                "to summarise the findings of the previously-mentioned research",
+              ],
+            },
+            {
+              n: 36,
+              q: "The writer mentions Ap Dijksterhuis’s research in order to make the point that",
+              o: [
+                "not all research supports beliefs about the dangers of computer use.",
+                "the mind functions in ways that computers cannot.",
+                "problem-solving can involve very complex mental processes.",
+                "uninterrupted concentration on something is not always a good thing.",
+              ],
+            },
+          ],
+        },
+        {
+          n: 6,
+          k: "R",
+          pts: 2,
+          title: "The Pinnacle",
+          type: "sel",
+          L: "ABCD",
+          ins: "<b>Part 6 · Cross-text matching.</b> Four writers give their opinions about the city’s newest high-rise building. For questions 37–40, choose from the extracts A–D. You can use a letter more than once.",
+          txt: "# A\nInhabitants of our capital city rarely get excited about modern architecture, only really sitting up and taking notice when new structures reach out above the neighbouring [[roofline|the shape made by the tops of buildings|a city roofline]] and [[pierce|go through; cut into|The tower pierces the clouds.]] the horizon. So it is with the Pinnacle – the country’s tallest new office block which is nearing completion. It seems that, in the world of high-rise architecture, no sooner has a dizzying new height been achieved than work starts on the next [[contender|a person or thing competing to win|a contender for the title]] for that particular crown. By all accounts, however, the height and scale of the Pinnacle will take some beating, and the same can be said for its [[aesthetic|connected with beauty and appearance|aesthetic value]] impact. Shaped like a tall elegant pyramid, the building seems set to become a mainstay on the itinerary of visitors to the city, who will be unable to resist its photographic opportunities. Located in the unfashionable east of the city, the building will also bring work and development to an area that has long been in need of it.\n\n# B\nThough not yet finished, the Pinnacle’s [[intrusion|coming into a place where it is not wanted|an intrusion on privacy]] into our horizon ensures that most citizens are ready to offer opinions about it long before we’ve had the chance to work in its offices, sleep in its hotel, or visit the viewing gallery at the top. There is something about tall buildings that attracts us, as is witnessed by the queues of day trippers eagerly awaiting their chance to ride to the top of the city’s current tallest building on the other side of the river. Some have questioned the Pinnacle’s location in an otherwise undeveloped quarter, [[dwarfing|making something look very small|The giant dwarfs the child.]] as it does the eighteenth-century houses below it. But I would disagree. The graceful structure blends in remarkably well with its immediate environment, and local people have benefited from the improved public transport links that have been put in place as a result of the project.\n\n# C\nWonderfully designed it may be, but the Pinnacle is hardly a thing of beauty. More important, however, is the wider [[significance|importance; meaning|of great significance]] of the project. It’s a fool who argues that a city should not grow, should be preserved as a historic monument for the benefit of the tourist industry, but to look upon the Pinnacle is to see a monumental reminder that most citizens have no stake in the way their environment is changing. There’s no doubt it stands to [[regenerate|make a place new and active again|regenerate the old docks]] a rather run down part of the city, but how keen are the local residents on having this monstrous structure spring up literally on their doorstep? The central business district, already the site of other high-rise structures, could surely have accommodated the intrusion more easily.\n\n# D\nDespite our fascination with the rather [[brutal|very strong and unpleasant|a brutal design]] visual impact the new structure has on its surroundings, it is the wider impact of the Pinnacle that may prove to be its greatest [[legacy|something that remains after someone or something has gone|a legacy for the future]]. And it’s a legacy that may endure beyond the building’s inevitably short-lived reign as the city’s tallest structure. So many people will work in the building that the city’s public transport network has had to be radically rethought in order to accommodate it, a move which will benefit commuters and locals alike for years to come, even if they never go up the tower itself. This is why the decision to build the structure in a forgotten corner of the city, originally perceived as rather unwise, has proved a stroke of genius. There can be little doubt that visitors to the city will be drawn to the east bank by the building, not only for the experience of riding in its high-speed lifts, but for the fine view of the city’s other skyscrapers that can be gained from the viewing terrace on the roof.",
+          qs: [
+            {
+              n: 37,
+              q: "Which writer supports the opinion put forward in Extract A about the appearance of the building?",
+            },
+            {
+              n: 38,
+              q: "Which writer expresses the same view as Extract D regarding the probable role of the building as a tourist attraction?",
+            },
+            {
+              n: 39,
+              q: "Which writer disagrees with Extract D about how long the building is likely to hold a particular record?",
+            },
+            {
+              n: 40,
+              q: "Which writer puts forward a different view from others about the choice of site for the building?",
+            },
+          ],
+        },
+        {
+          n: 7,
+          k: "R",
+          pts: 2,
+          title: "Learning to be an action hero",
+          type: "sel",
+          L: "ABCDEFG",
+          ins: "<b>Part 7 · Gapped text.</b> Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph you do not need. <b>Drag each paragraph from the right into a gap in the article on the left</b> (on a phone or tablet: tap a paragraph, then tap a gap). You can drag a placed paragraph to another gap, or back to the list.",
+          pars: {
+            A: "‘We’ll just warm up first,’ says Steve as we enter the Muscleworks Gym in East London. Five minutes on the recumbent cycle and I’m thinking this stunt lark is a piece of cake. Then we start some strength work, vital for hanging off helicopters, leaping off walls, etc.",
+            B: "It’s clear that I have some work to do before I am ready to amaze the world with my dripping physique and daredevil stunts. But I have taken one comforting piece of knowledge from my experience.",
+            C: "Instead, we work on what he calls our ‘cores’. ‘All powerful movements originate from the centre of the body out, and never from the limbs alone,’ he says. So we’ll be building up the deep stabilising muscles in our trunks, the part of the body from the waist to the neck.",
+            D: "He reckons anyone can get there with a couple of gym sessions and a couple of runs a week. ‘The key is variety: do as many different types of exercise as possible. Even 20 minutes a day will do.’",
+            E: "Much to my surprise, I can actually do a few. Then he says innocently: ‘Just raise your legs so they are at 90 degrees to your body.’ Pain, pain, pain. ‘Now open and close your legs in a scissor motion.’ I manage to do that once.",
+            F: "You may think that this sounds a bit feeble. But I was dangling upside down at the time, suspended from a bar by a pair of gravity boots.",
+            G: "With feet firmly together, he leaps on, balances himself, leaps off, on, off. For good measure he circuits the gym, leaping from one to another, using his thighs to generate the power to leap and the power to stop himself from falling when he lands. Despite his heavy build, he has the feet of a ballerina.",
+          },
+          txt: "<i>Alex Benady has a lesson in fitness from a film stuntman.</i>\n\n‘Now see if you can touch your toes,’ says Steve Truglia. As a former Army physical training instructor, he is used to dealing with less than sharp trainees. But how hard can that be? Fifteen seconds of blind [[confusion|a state of not understanding|He looked at the map in confusion.]] ensue before I finally locate my feet. The truth is I can’t reach much past my knees and the effort of doing even that seems to be [[rupturing|breaking or tearing|rupturing a muscle]] my kidneys.\n\n{41}\n\nThese days, Steve is one of Britain’s top stuntmen. You might have seen him in various well-known action movies. Although I have no real desire to enter rooms through the ceiling or drive into walls at high speed like him, I wouldn’t mind looking a bit more like an action hero, so Steve is showing me exactly how he stays ‘stunt fit’. ‘It’s a very particular, very extreme kind of fitness,’ he explains, ‘consisting of [[stamina|the power to keep going for a long time|She has great stamina.]], flexibility, strength and core stability, balance and coordination.’\n\n{42}\n\nRight now, we are working on [[spatial awareness|knowing where your body is in space|good spatial awareness]], a subset of coordination which he says is key to being a stuntman. ‘It’s easy to get [[disorientated|confused about where you are or which way you face|He felt disorientated.]] when you are upside down. But if you have a high fall and you don’t know exactly where your body is, you won’t be able to land safely. If you are lucky, you’ll just end up with some serious injuries.’ From where I’m hanging, that sounds like a pretty positive outcome. Yet it had all started so well.\n\n{43}\n\nHe usually does this at the end of the session. ‘On set, you can guarantee that if you have a big dangerous stunt, you won’t do it until the end of the day, when you are completely [[exhausted|extremely tired|I was exhausted after the run.]]. So I design my training [[regime|a planned programme of exercise or diet|a fitness regime]] to reflect that.’ At first, this part of the session consists of standard strength-building exercises: dips – pushing yourself up and down on the arms of a high chair, for triceps and chest; some bench presses, again for chest; lower back exercises; and curls to build up biceps. Then Steve introduces me to the chinning bar, which involves movements for building strength in your back and arms.\n\n{44}\n\nWe move on to balance and coordination, starting by walking along three-inch-wide bars. Not easy, but do-able. ‘Now turn round,’ says Steve. ‘Not easy and not do-able.’ I fall off. Now he shows me how to jump on to the bar. Guess what? I can’t do that either. Then he points to a two-inch-wide bar at about waist height.\n\n{45}\n\nNow it’s outside for some elementary falls. He shows me how to slap the ground when you land, to earth your kinetic energy. He throws me over his shoulder and I arc gracefully through the air, landing painlessly. But when it’s my turn, I don’t so much throw him as trip him up and he smashes into the ground at my feet, well short of the crash mat. Sorry, Steve.\n\n{46}\n\nAt least I’ll never suffer from an anatomical [[anomaly|something that is not normal|a statistical anomaly]] – which is what happens when your thighs are so massive, the other parts of your anatomy look rather small by comparison.",
+          qs: [
+            { n: 41 },
+            { n: 42 },
+            { n: 43 },
+            { n: 44 },
+            { n: 45 },
+            { n: 46 },
+          ],
+        },
+        {
+          n: 8,
+          k: "R",
+          pts: 1,
+          title: "The way we worked",
+          type: "sel",
+          L: "ABCD",
+          ins: "<b>Part 8 · Multiple matching.</b> Read the magazine article about jobs in Britain that used to be common but are uncommon now. For questions 47–56, choose from the sections A–D. You can use a section more than once. <b>In connection with which of the jobs are the following mentioned?</b>",
+          txt: "<i>Britain’s disappearing jobs, and the people keeping them alive.</i>\n\n# A Advertising signwriter\nA couple of years into his career, Wayne Tanswell told his father he was in a dying trade. Having left school in 1980, to train in sign-painting, he then watched as high streets moved to plastic shop-front lettering. ‘But my dad said: “Wait and stick at it; these things will come back. The more technology comes into it, the more you’ll be seen as a [[specialist|an expert in one area|a heart specialist]].”’ He had a lot of [[foresight|the ability to see what will happen in the future|She had the foresight to save money.]].\n\nTechnology has helped Tanswell. Now that his trade has become such a rare one, he is [[summoned|officially called to come|He was summoned to court.]] far from his home, with work ranging from period numerals by the doors of London houses to shop fronts in villages with strict planning restrictions.\n\nSam Roberts curates an online archive, blog and burgeoning maps of hand-painted wall ads. These signs, painted onto brickwork, once kept sign-painters in demand. Their work remains, faded but unmistakable, in many cities. ‘Mention them to people and they’ll look [[quizzical|showing that you are confused or curious|a quizzical look]],’ Roberts says, ‘but next time they see you, they’ll have started to spot them.’\n\n# B Typewriter repairer\nThough a few thousand new electric models are still sold in Britain each year, the typewriter is not what it once was. Search online for a once-[[indispensable|so important that you cannot do without it|an indispensable tool]] brand of correction fluid and the first page of hits will be for something completely different. Search your high street for a typewriter repairman and your chances of a result at all are ribbon-thin.\n\nThere are still a handful of typewriter repair businesses operating in Britain, mostly on the South Coast. They not only serve septuagenarian retirees and technophobes (and diehard novelists who shun PCs), but are also approached by people weaned on digital keyboards who see typewriters as relics of a distant past.\n\nIn 1986, George Blackman set up an equipment and typewriter repair shop. He trained on the old manual machines and Blackman’s employees still find themselves working on those beautiful, [[formidably|in a way that is impressively strong or difficult|a formidably tall man]] heavy old machines. ‘It amazes us the price the old manual machines sell for on the internet,’ one explains, and their new buyers want them spruced up when they’ve splashed out. They get the old machines gleaming and operational by raiding the vast collection of spare parts they’ve accumulated over the years (and you can’t buy them any more).\n\n# C Matchgirl\nThere’s a light that never goes out, even if it burns less brightly than it once did. Female match-makers have long been a celebrated part of British labour history. In 1888, thousands of matchgirls at the Bryant and May factory in London famously went on strike to protest over conditions. Over subsequent decades, the long hours, tiny pay packets and exposure to toxic chemicals were addressed before the industry largely [[relocated|moved to a different place|The firm relocated to Spain.]] its production to other countries where labour was cheaper.\n\nToday, there are still female match-makers in Britain – in Bristol, at the country’s last match factory, Octavius Hunt. The company long ago [[diversified|began to make a wider range of things|The shop diversified into gifts.]] into other products but still makes matches. Its commercial director, Kerry Healey, says that the majority of staff are still female. ‘Matches are a small part of our business, but an important one. Depending on the size of orders, we have between two and 12 people working in the department, of which two are men – so it’s still mainly female.’\n\n# D Lacquerer\nSince the first pieces of Oriental [[lacquer|a hard shiny paint put on wood]] work arrived on the Continent in the seventeenth century, European craftsmen have attempted to [[replicate|copy exactly|replicate a painting]] the incredible effects of this time-consuming process. But by the 1920s, chemical [[shortcuts|quicker ways of doing something|take a shortcut]] had been developed to replace the Japanese approach of applying, sanding and polishing numerous layers of paint.\n\nToday, there are only a handful of traditional lacquerers. Pedro da Costa Felgueiras, who runs the London Lacquer Studios, has been the capital’s go-to guy for authentic lacquer work and period pigments for over a decade. In a world where even ‘most paints are just plastic and dye’, he’s called in to provide historically accurate colours for walls and furniture from the Seventeenth to the Nineteenth century and to lacquer new things the old way, with 30 or 40 coats of paint, each being left to dry and then being polished before the next. ‘I remember a friend once telling me to be careful with my recipes as someone might steal and use them,’ he recalls. ‘My answer was: even if I show them how to do it, no one wants to.’",
+          qs: [
+            {
+              n: 47,
+              q: "how hard it can be to find someone who does this job",
+            },
+            { n: 48, q: "a significant event involving people doing this job" },
+            { n: 49, q: "the kind of people who need this kind of expertise" },
+            {
+              n: 50,
+              q: "a comment on how little interest there is now in this kind of work",
+            },
+            {
+              n: 51,
+              q: "improvements that were made for people doing this job",
+            },
+            { n: 52, q: "a prediction that proved to be accurate" },
+            { n: 53, q: "the kind of people still doing this job" },
+            {
+              n: 54,
+              q: "a positive result of not many people doing this job anymore",
+            },
+            {
+              n: 55,
+              q: "something that people doing the job now find surprising",
+            },
+            {
+              n: 56,
+              q: "the reason why this job is no longer common in Britain but exists elsewhere",
+            },
+          ],
+        },
+      ];
+      // ---------- TEACHER SETTINGS ----------
+      // Paste your Google Apps Script web-app URL between the quotes. It marks answers and stores results; the answer key is NOT in this file.
+      const RESULT_URL =
+        "https://script.google.com/macros/s/AKfycbxXtCgJLgJx8G9CvHbcLt4bR3QZImuL-KPxVtRifDbrkZSWH-FSVhRnSFpUPav70OJRow/exec";
 
-// ---------- STATE ----------
-const Q={};P.forEach((p,i)=>p.qs.forEach(q=>{q.p=i;Q[q.n]=q}));
-const S={},C={},SUB={},K={};let cur=0,V=[];
-const $=id=>document.getElementById(id);
-const norm=s=>(s||'').toUpperCase().replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim();
-const isTxt=q=>P[q.p].type==='txt'||P[q.p].type==='tf';
-const val=q=>{const t=P[q.p].type;return t==='mc'?q.o[S[q.n]]:S[q.n]};
+      // ---------- STATE ----------
+      const Q = {};
+      P.forEach((p, i) =>
+        p.qs.forEach((q) => {
+          q.p = i;
+          Q[q.n] = q;
+        }),
+      );
+      const S = {},
+        C = {},
+        SUB = {},
+        K = {};
+      let cur = 0,
+        V = [];
+      const $ = (id) => document.getElementById(id);
+      const norm = (s) =>
+        (s || "")
+          .toUpperCase()
+          .replace(/[^A-Z' ]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      const isTxt = (q) => P[q.p].type === "txt" || P[q.p].type === "tf";
+      const val = (q) => {
+        const t = P[q.p].type;
+        return t === "mc" ? q.o[S[q.n]] : S[q.n];
+      };
 
-// ---------- RENDER PASSAGE ----------
-function fmt(t){
- t=t.replace(/\[\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g,(m,w,d,e)=>{V.push([w,d,e||'']);return `<span class="v" onclick="vp(event,${V.length-1})">${w}</span>`});
- return t.split(/\n\n/).map(p=>{
-  let m;
-  if(m=p.match(/^\{(\d+)\}$/))return `<div id="g${m[1]}" class="gb" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${m[1]})" onclick="tapGap(${m[1]})">${gapEmpty(m[1])}</div>`;
-  if(m=p.match(/^# (.+)/s)){const [h,...r]=m[1].split('\n');return `<h3 class="font-sans text-sm font-bold uppercase tracking-wider text-brand-700 border-b border-slate-200 pb-1 pt-2">${h.length==1?'Extract '+h:h}</h3>`+(r.length?`<p>${r.join(' ')}</p>`:'')}
-  return `<p>${p.replace(/\{(\d+)(?:\|([^}]+))?\}/g,(x,n,k)=>`<span id="g${n}" class="gap">${n}</span>${k?` <span class="kw">${k}</span>`:''}`)}</p>`;
- }).join('');
-}
-function render(){
- const p=P[cur];V=[];
- $('plabel').textContent='Part '+p.n+' · '+(p.k=='R'?'Reading':'Use of English');
- $('ptitle').textContent=p.title;
- $('pkind').textContent=(p.k=='R'?'📖 Reading':'✍️ Use of English')+' · '+p.pts+(p.pts>1?' points':' point')+' each';
- $('pkind').className='text-xs font-medium px-2.5 py-1 rounded-lg '+(p.k=='R'?'bg-emerald-50 text-emerald-700':'bg-purple-50 text-purple-700');
- $('passage').innerHTML=fmt(p.txt);$('passage').scrollTop=0;
- $('instr').innerHTML=p.ins;
- renderPars();
- renderQs();p.qs.forEach(q=>S[q.n]!==undefined&&gapShow(q));
- $('next').innerHTML=cur<7?`<button onclick="go(${cur+1})" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Next: Part ${cur+2} →</button>`:`<button onclick="modal(1)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Finish & see score 📊</button>`;
- tabs();
-}
-function fbHtml(q){
- if(!SUB[q.p]||!K[q.n])return '';
- const k=K[q.n],ok=!!C[q.n],p=P[q.p],un=S[q.n]===undefined;
- const ans=p.type==='mc'?`${L[k.a]}. ${q.o[k.a]}`:p.type==='sel'?k.a:p.type==='tf'?String(k.m).toUpperCase():k.a.join(' / ');
- return `<div class="mt-3 rounded-xl p-3 text-sm ${ok?'bg-emerald-50 border border-emerald-200 text-emerald-900':'bg-rose-50 border border-rose-200 text-rose-900'}"><b>${ok?'✓ Correct (+'+p.pts+')':(un?'✗ Not answered. Answer: ':'✗ Not quite. Answer: ')+ans}</b><div class="mt-1 text-slate-700">${k.ex}</div></div>`;
-}
-function qCard(q){
- const p=P[q.p],t=p.type,v=S[q.n];let body='';
- if(t==='mc'){
-  body=q.o.map((o,i)=>{const sel=v===i,sub=SUB[q.p];let c='border-slate-200 hover:bg-slate-50';
-   if(sel)c=sub?(C[q.n]?'border-emerald-400 bg-emerald-50':'border-rose-400 bg-rose-50'):'border-brand-500 bg-brand-50';
-   else if(sub&&!C[q.n]&&K[q.n]&&i===K[q.n].a)c='border-emerald-300 bg-emerald-50/50';
-   return `<button onclick="pick(${q.n},${i})" class="w-full text-left px-3 py-2 rounded-xl border text-sm flex gap-2.5 transition ${c}"><b class="w-5 shrink-0">${L[i]}</b><span>${o}</span></button>`}).join('');
-  body=`<div class="${p.n==1?'grid grid-cols-2 gap-2':'space-y-2'}">${body}</div>`;
- }else if(t==='sel'&&p.pars){
-  body=`<div class="text-sm text-slate-500">${v?'Placed: paragraph <b>'+v+'</b> ':'Drag a paragraph into gap '+q.n+' on the left.'} ${v&&!SUB[q.p]?`<button onclick="clr(${q.n});renderQs();renderPars()" class="ml-2 text-xs underline text-brand-600">remove</button>`:''}</div>`;
- }else if(t==='sel'){
-  body=`<div class="flex flex-wrap gap-2">`+p.L.split('').map(l=>{const sel=v===l;let c='border-slate-200 bg-white hover:bg-slate-50';
-   if(sel)c=SUB[q.p]?(C[q.n]?'border-emerald-500 bg-emerald-100 text-emerald-800':'border-rose-400 bg-rose-100 text-rose-800'):'border-brand-500 bg-brand-50 text-brand-700';
-   else if(SUB[q.p]&&!C[q.n]&&K[q.n]&&l===K[q.n].a)c='border-emerald-300 bg-emerald-50 text-emerald-700';
-   return `<button onclick="pick(${q.n},'${l}')" class="w-11 h-11 rounded-xl border-2 font-bold ${c}">${l}</button>`}).join('')+`</div>`;
- }else{
-  const inp=`<input id="in${q.n}" value="${v||''}" placeholder="Type your answer" autocomplete="off" spellcheck="false" oninput="typed(${q.n})" ${SUB[q.p]?'disabled':''} class="${SUB[q.p]?(C[q.n]?'bg-emerald-50 border-emerald-400':'bg-rose-50 border-rose-400'):''} uppercase tracking-wide border-2 border-slate-300 focus:border-brand-500 outline-none rounded-lg px-2.5 py-1.5 text-sm font-semibold ${t==='tf'?'w-full mt-2':'w-56'}">`;
-  body=t==='tf'?`<p class="text-sm mt-2 font-serif">${q.s2.replace('___','<span class="font-bold text-brand-600">………</span>')}</p>${inp}`:inp;
- }
- const head=t==='mc'&&q.q?`<p class="text-sm font-medium mb-2.5">${q.q}</p>`:q.q?`<p class="text-sm font-medium mb-2.5">${q.q}</p>`:'';
- const mid=t==='tf'?`<p class="text-sm">${q.s1}</p><p class="mt-1"><span class="kw">KEY WORD:</span> <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">${q.kw}</span> <span class="text-xs text-slate-400">· 3–6 words</span></p>`:t==='txt'&&q.kw?`<p class="text-xs mb-2"><span class="kw">WORD:</span> <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">${q.kw}</span></p>`:'';
- return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${q.n}</div><div class="flex-1 min-w-0">${t==='tf'?mid:head+mid}${body}<div id="fb${q.n}">${fbHtml(q)}</div></div></div></div>`;
-}
-function renderQs(){$('qs').innerHTML=P[cur].qs.map(qCard).join('')}
+      // ---------- RENDER PASSAGE ----------
+      function fmt(t) {
+        t = t.replace(
+          /\[\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g,
+          (m, w, d, e) => {
+            V.push([w, d, e || ""]);
+            return `<span class="v" onclick="vp(event,${V.length - 1})">${w}</span>`;
+          },
+        );
+        return t
+          .split(/\n\n/)
+          .map((p) => {
+            let m;
+            if ((m = p.match(/^\{(\d+)\}$/)))
+              return `<div id="g${m[1]}" class="gb" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${m[1]})" onclick="tapGap(${m[1]})">${gapEmpty(m[1])}</div>`;
+            if ((m = p.match(/^# (.+)/s))) {
+              const [h, ...r] = m[1].split("\n");
+              return (
+                `<h3 class="font-sans text-sm font-bold uppercase tracking-wider text-brand-700 border-b border-slate-200 pb-1 pt-2">${h.length == 1 ? "Extract " + h : h}</h3>` +
+                (r.length ? `<p>${r.join(" ")}</p>` : "")
+              );
+            }
+            return `<p>${p.replace(/\{(\d+)(?:\|([^}]+))?\}/g, (x, n, k) => `<span id="g${n}" class="gap">${n}</span>${k ? ` <span class="kw">${k}</span>` : ""}`)}</p>`;
+          })
+          .join("");
+      }
+      function render() {
+        const p = P[cur];
+        V = [];
+        $("plabel").textContent =
+          "Part " + p.n + " · " + (p.k == "R" ? "Reading" : "Use of English");
+        $("ptitle").textContent = p.title;
+        $("pkind").textContent =
+          (p.k == "R" ? "📖 Reading" : "✍️ Use of English") +
+          " · " +
+          p.pts +
+          (p.pts > 1 ? " points" : " point") +
+          " each";
+        $("pkind").className =
+          "text-xs font-medium px-2.5 py-1 rounded-lg " +
+          (p.k == "R"
+            ? "bg-emerald-50 text-emerald-700"
+            : "bg-purple-50 text-purple-700");
+        $("passage").innerHTML = fmt(p.txt);
+        $("passage").scrollTop = 0;
+        $("instr").innerHTML = p.ins;
+        renderPars();
+        renderQs();
+        p.qs.forEach((q) => S[q.n] !== undefined && gapShow(q));
+        $("next").innerHTML =
+          cur < 7
+            ? `<button onclick="go(${cur + 1})" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Next: Part ${cur + 2} →</button>`
+            : `<button onclick="modal(1)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Finish & see score 📊</button>`;
+        tabs();
+      }
+      function fbHtml(q) {
+        if (!SUB[q.p] || !K[q.n]) return "";
+        const k = K[q.n],
+          ok = !!C[q.n],
+          p = P[q.p],
+          un = S[q.n] === undefined;
+        const ans =
+          p.type === "mc"
+            ? `${L[k.a]}. ${q.o[k.a]}`
+            : p.type === "sel"
+              ? k.a
+              : p.type === "tf"
+                ? String(k.m).toUpperCase()
+                : k.a.join(" / ");
+        return `<div class="mt-3 rounded-xl p-3 text-sm ${ok ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"}"><b>${ok ? "✓ Correct (+" + p.pts + ")" : (un ? "✗ Not answered. Answer: " : "✗ Not quite. Answer: ") + ans}</b><div class="mt-1 text-slate-700">${k.ex}</div></div>`;
+      }
+      function qCard(q) {
+        const p = P[q.p],
+          t = p.type,
+          v = S[q.n];
+        let body = "";
+        if (t === "mc") {
+          body = q.o
+            .map((o, i) => {
+              const sel = v === i,
+                sub = SUB[q.p];
+              let c = "border-slate-200 hover:bg-slate-50";
+              if (sel)
+                c = sub
+                  ? C[q.n]
+                    ? "border-emerald-400 bg-emerald-50"
+                    : "border-rose-400 bg-rose-50"
+                  : "border-brand-500 bg-brand-50";
+              else if (sub && !C[q.n] && K[q.n] && i === K[q.n].a)
+                c = "border-emerald-300 bg-emerald-50/50";
+              return `<button onclick="pick(${q.n},${i})" class="w-full text-left px-3 py-2 rounded-xl border text-sm flex gap-2.5 transition ${c}"><b class="w-5 shrink-0">${L[i]}</b><span>${o}</span></button>`;
+            })
+            .join("");
+          body = `<div class="${p.n == 1 ? "grid grid-cols-2 gap-2" : "space-y-2"}">${body}</div>`;
+        } else if (t === "sel" && p.pars) {
+          body = `<div class="text-sm text-slate-500">${v ? "Placed: paragraph <b>" + v + "</b> " : "Drag a paragraph into gap " + q.n + " on the left."} ${v && !SUB[q.p] ? `<button onclick="clr(${q.n});renderQs();renderPars()" class="ml-2 text-xs underline text-brand-600">remove</button>` : ""}</div>`;
+        } else if (t === "sel") {
+          body =
+            `<div class="flex flex-wrap gap-2">` +
+            p.L.split("")
+              .map((l) => {
+                const sel = v === l;
+                let c = "border-slate-200 bg-white hover:bg-slate-50";
+                if (sel)
+                  c = SUB[q.p]
+                    ? C[q.n]
+                      ? "border-emerald-500 bg-emerald-100 text-emerald-800"
+                      : "border-rose-400 bg-rose-100 text-rose-800"
+                    : "border-brand-500 bg-brand-50 text-brand-700";
+                else if (SUB[q.p] && !C[q.n] && K[q.n] && l === K[q.n].a)
+                  c = "border-emerald-300 bg-emerald-50 text-emerald-700";
+                return `<button onclick="pick(${q.n},'${l}')" class="w-11 h-11 rounded-xl border-2 font-bold ${c}">${l}</button>`;
+              })
+              .join("") +
+            `</div>`;
+        } else {
+          const inp = `<input id="in${q.n}" value="${v || ""}" placeholder="Type your answer" autocomplete="off" spellcheck="false" oninput="typed(${q.n})" ${SUB[q.p] ? "disabled" : ""} class="${SUB[q.p] ? (C[q.n] ? "bg-emerald-50 border-emerald-400" : "bg-rose-50 border-rose-400") : ""} uppercase tracking-wide border-2 border-slate-300 focus:border-brand-500 outline-none rounded-lg px-2.5 py-1.5 text-sm font-semibold ${t === "tf" ? "w-full mt-2" : "w-56"}">`;
+          body =
+            t === "tf"
+              ? `<p class="text-sm mt-2 font-serif">${q.s2.replace("___", '<span class="font-bold text-brand-600">………</span>')}</p>${inp}`
+              : inp;
+        }
+        const head =
+          t === "mc" && q.q
+            ? `<p class="text-sm font-medium mb-2.5">${q.q}</p>`
+            : q.q
+              ? `<p class="text-sm font-medium mb-2.5">${q.q}</p>`
+              : "";
+        const mid =
+          t === "tf"
+            ? `<p class="text-sm">${q.s1}</p><p class="mt-1"><span class="kw">KEY WORD:</span> <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">${q.kw}</span> <span class="text-xs text-slate-400">· 3–6 words</span></p>`
+            : t === "txt" && q.kw
+              ? `<p class="text-xs mb-2"><span class="kw">WORD:</span> <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold">${q.kw}</span></p>`
+              : "";
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${q.n}</div><div class="flex-1 min-w-0">${t === "tf" ? mid : head + mid}${body}<div id="fb${q.n}">${fbHtml(q)}</div></div></div></div>`;
+      }
+      function renderQs() {
+        $("qs").innerHTML = P[cur].qs.map(qCard).join("");
+      }
 
-// ---------- ANSWERING ----------
-function pick(n,v){const q=Q[n],p=P[q.p];if(p.pars)p.qs.forEach(o=>{if(o.n!==n&&S[o.n]===v)clr(o.n)});if(SUB[q.p])return;S[n]=v;if(q.p===cur){renderQs();gapShow(q);if(p.pars)renderPars()}upd()}
-let selP=null;
-const gapEmpty=n=>`Gap <b>${n}</b> – drop a paragraph here`;
-function clr(n){if(SUB[Q[n].p])return;delete S[n];delete C[n];const g=$('g'+n);if(g&&P[Q[n].p].pars){g.className='gb';g.draggable=false;g.innerHTML=gapEmpty(n)}upd()}
-function drop(e,n){e.preventDefault();if(SUB[cur])return;e.currentTarget.classList.remove('over');const l=e.dataTransfer.getData('text/plain');if(/^[A-G]$/.test(l))pick(n,l)}
-function tapGap(n){if(selP&&!SUB[cur]){const l=selP;selP=null;pick(n,l)}}
-function tapPar(l){selP=selP===l?null:l;renderPars()}
-function dragPar(e,l){e.dataTransfer.setData('text/plain',l);e.dataTransfer.effectAllowed='move'}
-function bankDrop(e){e.preventDefault();if(SUB[cur])return;const l=e.dataTransfer.getData('text/plain');P[cur].qs.forEach(q=>{if(S[q.n]===l)clr(q.n)});renderQs();renderPars()}
-function renderPars(){const p=P[cur];if(!p.pars){$('extra').innerHTML='';return}
- const used=new Set(p.qs.map(q=>S[q.n]).filter(Boolean));
- $('extra').innerHTML=`<div ondragover="event.preventDefault()" ondrop="bankDrop(event)" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Paragraphs A–G · drag to the gaps on the left</div>`+Object.entries(p.pars).map(([k,t])=>`<div draggable="true" ondragstart="dragPar(event,'${k}')" onclick="tapPar('${k}')" class="pc flex gap-2.5 text-sm font-serif rounded-xl border border-slate-200 p-2.5 bg-slate-50 hover:bg-white ${used.has(k)?'used':''} ${selP===k?'sel':''}"><span class="w-6 h-6 shrink-0 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center font-sans">${k}</span><span>${t}</span></div>`).join('')+'</div>'}
-function typed(n){const q=Q[n],el=$('in'+n);if(SUB[q.p]||!el)return;if(!el.value.trim())delete S[n];else S[n]=el.value.trim();const g=$('g'+n);if(g)S[n]===undefined?(g.textContent=n):gapShow(q);upd()}
-async function submitPart(i=cur){
- const p=P[i];if(SUB[i])return true;if(BUSY)return false;
- if(!RESULT_URL){msg('This test is not connected to the marking service yet. Please tell your teacher.','text-rose-600');return false}
- if(!NAME.trim()){gate(1);return false}
- BUSY=true;msg('⏳ Don’t close the window! Wait for the score. It might take up to 30 seconds, depending on your connection. Thanks!','text-amber-800 font-semibold bg-amber-50 border border-amber-300 rounded-lg p-3');
- const ans={};p.qs.forEach(q=>{if(S[q.n]!==undefined)ans[q.n]=S[q.n]});
- try{
-  const r=await fetch(RESULT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:NAME.trim(),part:p.n,minutes:Math.round((5400-sec)/60),answers:ans})});
-  const d=await r.json();
-  if(d.error){msg(d.error,'text-rose-600');BUSY=false;return false}
-  p.qs.forEach(q=>{const x=d.results[q.n];K[q.n]=x;C[q.n]=x.ok});
-  SUB[i]=true;BUSY=false;if(i===cur)render();upd();msg('','');return true
- }catch(e){BUSY=false;msg('Could not reach the marking service. Check your internet connection and press Submit again.','text-rose-600');return false}
-}
-function msg(t,c){const m=$('submsg');if(m){m.className='text-sm w-full '+c;m.textContent=t}}
-async function submitAll(){for(let i=0;i<P.length;i++){if(!(await submitPart(i)))break}modal(1)}
-function gate(o){$('gate').classList.toggle('hidden',!o)}
-function startTest(){const v=$('gname').value.trim();if(v.length<2){$('ghint').textContent='Please type your full name.';return}NAME=v;gate(0);if(!iv)tog()}
+      // ---------- ANSWERING ----------
+      function pick(n, v) {
+        const q = Q[n],
+          p = P[q.p];
+        if (p.pars)
+          p.qs.forEach((o) => {
+            if (o.n !== n && S[o.n] === v) clr(o.n);
+          });
+        if (SUB[q.p]) return;
+        S[n] = v;
+        if (q.p === cur) {
+          renderQs();
+          gapShow(q);
+          if (p.pars) renderPars();
+        }
+        upd();
+      }
+      let selP = null;
+      const gapEmpty = (n) => `Gap <b>${n}</b> – drop a paragraph here`;
+      function clr(n) {
+        if (SUB[Q[n].p]) return;
+        delete S[n];
+        delete C[n];
+        const g = $("g" + n);
+        if (g && P[Q[n].p].pars) {
+          g.className = "gb";
+          g.draggable = false;
+          g.innerHTML = gapEmpty(n);
+        }
+        upd();
+      }
+      function drop(e, n) {
+        e.preventDefault();
+        if (SUB[cur]) return;
+        e.currentTarget.classList.remove("over");
+        const l = e.dataTransfer.getData("text/plain");
+        if (/^[A-G]$/.test(l)) pick(n, l);
+      }
+      function tapGap(n) {
+        if (selP && !SUB[cur]) {
+          const l = selP;
+          selP = null;
+          pick(n, l);
+        }
+      }
+      function tapPar(l) {
+        selP = selP === l ? null : l;
+        renderPars();
+      }
+      function dragPar(e, l) {
+        e.dataTransfer.setData("text/plain", l);
+        e.dataTransfer.effectAllowed = "move";
+      }
+      function bankDrop(e) {
+        e.preventDefault();
+        if (SUB[cur]) return;
+        const l = e.dataTransfer.getData("text/plain");
+        P[cur].qs.forEach((q) => {
+          if (S[q.n] === l) clr(q.n);
+        });
+        renderQs();
+        renderPars();
+      }
+      function renderPars() {
+        const p = P[cur];
+        if (!p.pars) {
+          $("extra").innerHTML = "";
+          return;
+        }
+        const used = new Set(p.qs.map((q) => S[q.n]).filter(Boolean));
+        $("extra").innerHTML =
+          `<div ondragover="event.preventDefault()" ondrop="bankDrop(event)" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Paragraphs A–G · drag to the gaps on the left</div>` +
+          Object.entries(p.pars)
+            .map(
+              ([k, t]) =>
+                `<div draggable="true" ondragstart="dragPar(event,'${k}')" onclick="tapPar('${k}')" class="pc flex gap-2.5 text-sm font-serif rounded-xl border border-slate-200 p-2.5 bg-slate-50 hover:bg-white ${used.has(k) ? "used" : ""} ${selP === k ? "sel" : ""}"><span class="w-6 h-6 shrink-0 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center font-sans">${k}</span><span>${t}</span></div>`,
+            )
+            .join("") +
+          "</div>";
+      }
+      function typed(n) {
+        const q = Q[n],
+          el = $("in" + n);
+        if (SUB[q.p] || !el) return;
+        if (!el.value.trim()) delete S[n];
+        else S[n] = el.value.trim();
+        const g = $("g" + n);
+        if (g) S[n] === undefined ? (g.textContent = n) : gapShow(q);
+        upd();
+      }
+      async function submitPart(i = cur) {
+        const p = P[i];
+        if (SUB[i]) return true;
+        if (BUSY) return false;
+        if (!RESULT_URL) {
+          msg(
+            "This test is not connected to the marking service yet. Please tell your teacher.",
+            "text-rose-600",
+          );
+          return false;
+        }
+        if (!NAME.trim()) {
+          gate(1);
+          return false;
+        }
+        BUSY = true;
+        wait(1);
+        const ans = {};
+        p.qs.forEach((q) => {
+          if (S[q.n] !== undefined) ans[q.n] = S[q.n];
+        });
+        try {
+          const r = await fetch(RESULT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name: NAME.trim(),
+              part: p.n,
+              minutes: Math.round((5400 - sec) / 60),
+              answers: ans,
+            }),
+          });
+          const d = await r.json();
+          if (d.error) {
+            wait(1, d.error);
+            BUSY = false;
+            return false;
+          }
+          p.qs.forEach((q) => {
+            const x = d.results[q.n];
+            K[q.n] = x;
+            C[q.n] = x.ok;
+          });
+          SUB[i] = true;
+          BUSY = false;
+          wait(0);
+          if (i === cur) render();
+          upd();
+          msg("", "");
+          return true;
+        } catch (e) {
+          BUSY = false;
+          wait(
+            1,
+            "Could not reach the marking service. Check your internet connection and press Submit again.",
+          );
+          return false;
+        }
+      }
+      function wait(o, err) {
+        $("wait").classList.toggle("hidden", !o);
+        if (!o) return;
+        $("wspin").classList.toggle("hidden", !!err);
+        $("wok").classList.toggle("hidden", !err);
+        $("wtitle").textContent = err
+          ? "Something went wrong"
+          : "Marking your answers…";
+        $("wtxt").textContent =
+          err ||
+          "Don’t close the window! Wait for the score. It might take up to 30 seconds, depending on your connection. Thanks!";
+      }
+      function msg(t, c) {
+        const m = $("submsg");
+        if (m) {
+          m.className = "text-sm w-full " + c;
+          m.textContent = t;
+        }
+      }
+      async function submitAll() {
+        for (let i = 0; i < P.length; i++) {
+          if (!(await submitPart(i))) break;
+        }
+        modal(1);
+      }
+      function gate(o) {
+        $("gate").classList.toggle("hidden", !o);
+      }
+      function startTest() {
+        const v = $("gname").value.trim();
+        if (v.length < 2) {
+          $("ghint").textContent = "Please type your full name.";
+          return;
+        }
+        NAME = v;
+        gate(0);
+        if (!iv) tog();
+      }
 
-function gapShow(q){const g=$('g'+q.n);if(!g)return;const p=P[q.p],v=S[q.n];if(v===undefined)return;
- const ok=SUB[q.p]?(C[q.n]?'ok':'no'):'sel';
- if(p.pars){g.className='gb '+(ok=='sel'?'':ok);g.draggable=!SUB[q.p];g.ondragstart=e=>dragPar(e,v);g.innerHTML=`<b class="font-sans text-xs">${q.n} · ${v}</b> ${p.pars[v]}`}
- else{g.className='gap '+(ok=='sel'?'':ok);g.textContent=p.type==='mc'?q.o[v]:v.toUpperCase()}}
+      function gapShow(q) {
+        const g = $("g" + q.n);
+        if (!g) return;
+        const p = P[q.p],
+          v = S[q.n];
+        if (v === undefined) return;
+        const ok = SUB[q.p] ? (C[q.n] ? "ok" : "no") : "sel";
+        if (p.pars) {
+          g.className = "gb " + (ok == "sel" ? "" : ok);
+          g.draggable = !SUB[q.p];
+          g.ondragstart = (e) => dragPar(e, v);
+          g.innerHTML = `<b class="font-sans text-xs">${q.n} · ${v}</b> ${p.pars[v]}`;
+        } else {
+          g.className = "gap " + (ok == "sel" ? "" : ok);
+          g.textContent = p.type === "mc" ? q.o[v] : v.toUpperCase();
+        }
+      }
 
-// ---------- SCORES ----------
-function stats(){let r=0,u=0,rm=0,um=0,a=0;const per=P.map(p=>{let s=0,d=0;p.qs.forEach(q=>{if(S[q.n]!==undefined)d++;if(C[q.n])s+=p.pts});const m=p.qs.length*p.pts;if(p.k=='R'){r+=s;rm+=m}else{u+=s;um+=m}a+=d;return{s,m,d,t:p.qs.length}});return{r,u,rm,um,a,per}}
-function upd(){const s=stats();$('ans').textContent=s.a;$('sc').textContent=(s.r+s.u)+' / '+(s.rm+s.um);tabs()}
-function tabs(){const s=stats();$('tabs').innerHTML=P.map((p,i)=>`<button onclick="go(${i})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 ${i===cur?'bg-brand-600 text-white shadow-sm':'bg-slate-100 text-slate-700 hover:bg-slate-200'}"><span>Part ${p.n}${SUB[i]?' ✓':''}</span><span class="text-[10px] px-1.5 py-0.5 rounded ${p.k=='R'?'bg-emerald-100 text-emerald-800':'bg-purple-100 text-purple-800'}">${p.k=='R'?'R':'UoE'}</span><span class="px-1.5 py-0.5 text-[11px] rounded-md ${i===cur?'bg-white/20':'bg-slate-200'}">${s.per[i].d}/${s.per[i].t}</span></button>`).join('')}
-function go(i){cur=i;render();window.scrollTo({top:0,behavior:'smooth'})}
-let NAME='',BUSY=false;
-const SUB_N=()=>Object.keys(SUB).length;
-function modal(o){$('modal').classList.toggle('hidden',!o);if(!o)return;const s=stats(),pc=(a,b)=>b?Math.round(a/b*100):0;
- const bar=(a,b)=>`<div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-brand-600" style="width:${pc(a,b)}%"></div></div>`;
- $('mbody').innerHTML=`<div class="grid grid-cols-3 gap-3 mb-5 text-center">
+      // ---------- SCORES ----------
+      function stats() {
+        let r = 0,
+          u = 0,
+          rm = 0,
+          um = 0,
+          a = 0;
+        const per = P.map((p) => {
+          let s = 0,
+            d = 0;
+          p.qs.forEach((q) => {
+            if (S[q.n] !== undefined) d++;
+            if (C[q.n]) s += p.pts;
+          });
+          const m = p.qs.length * p.pts;
+          if (p.k == "R") {
+            r += s;
+            rm += m;
+          } else {
+            u += s;
+            um += m;
+          }
+          a += d;
+          return { s, m, d, t: p.qs.length };
+        });
+        return { r, u, rm, um, a, per };
+      }
+      function upd() {
+        const s = stats();
+        $("ans").textContent = s.a;
+        $("sc").textContent = s.r + s.u + " / " + (s.rm + s.um);
+        tabs();
+      }
+      function tabs() {
+        const s = stats();
+        $("tabs").innerHTML = P.map(
+          (p, i) =>
+            `<button onclick="go(${i})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 ${i === cur ? "bg-brand-600 text-white shadow-sm" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}"><span>Part ${p.n}${SUB[i] ? " ✓" : ""}</span><span class="text-[10px] px-1.5 py-0.5 rounded ${p.k == "R" ? "bg-emerald-100 text-emerald-800" : "bg-purple-100 text-purple-800"}">${p.k == "R" ? "R" : "UoE"}</span><span class="px-1.5 py-0.5 text-[11px] rounded-md ${i === cur ? "bg-white/20" : "bg-slate-200"}">${s.per[i].d}/${s.per[i].t}</span></button>`,
+        ).join("");
+      }
+      function go(i) {
+        cur = i;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      let NAME = "",
+        BUSY = false;
+      const SUB_N = () => Object.keys(SUB).length;
+      function modal(o) {
+        $("modal").classList.toggle("hidden", !o);
+        if (!o) return;
+        const s = stats(),
+          pc = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+        const bar = (a, b) =>
+          `<div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-brand-600" style="width:${pc(a, b)}%"></div></div>`;
+        $("mbody").innerHTML =
+          `<div class="grid grid-cols-3 gap-3 mb-5 text-center">
  <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><div class="text-xs font-semibold text-emerald-700">📖 Reading</div><div class="text-2xl font-bold">${s.r}<span class="text-sm text-slate-500"> / ${s.rm}</span></div></div>
  <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3"><div class="text-xs font-semibold text-purple-700">✍️ Use of English</div><div class="text-2xl font-bold">${s.u}<span class="text-sm text-slate-500"> / ${s.um}</span></div></div>
- <div class="rounded-2xl bg-brand-50 border border-brand-100 p-3"><div class="text-xs font-semibold text-brand-700">Total</div><div class="text-2xl font-bold">${s.r+s.u}<span class="text-sm text-slate-500"> / ${s.rm+s.um}</span></div><div class="text-xs">${pc(s.r+s.u,s.rm+s.um)}%</div></div></div>`+
- P.map((p,i)=>`<div class="mb-3"><div class="flex justify-between text-sm"><span><b>Part ${p.n}</b> · ${p.title} <span class="text-xs text-slate-500">(${p.k=='R'?'Reading':'UoE'}, ${p.pts} pt${p.pts>1?'s':''} each)</span></span><b>${s.per[i].s} / ${s.per[i].m}</b></div>${bar(s.per[i].s,s.per[i].m)}</div>`).join('')+
- `<p class="text-xs text-slate-500 mt-4">Only submitted parts are scored (${SUB_N()} of 8 submitted). Marking: Reading = Parts 1, 5, 6, 7, 8 · Use of English = Parts 2, 3, 4. Parts 1, 2, 3, 8 = 1 point per answer; Parts 4, 5, 6, 7 = 2 points per answer.</p>
- <div class="mt-4 flex gap-2"><button onclick="modal(0)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Keep working</button><button onclick="submitAll()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Submit all parts</button></div>`}
+ <div class="rounded-2xl bg-brand-50 border border-brand-100 p-3"><div class="text-xs font-semibold text-brand-700">Total</div><div class="text-2xl font-bold">${s.r + s.u}<span class="text-sm text-slate-500"> / ${s.rm + s.um}</span></div><div class="text-xs">${pc(s.r + s.u, s.rm + s.um)}%</div></div></div>` +
+          P.map(
+            (p, i) =>
+              `<div class="mb-3"><div class="flex justify-between text-sm"><span><b>Part ${p.n}</b> · ${p.title} <span class="text-xs text-slate-500">(${p.k == "R" ? "Reading" : "UoE"}, ${p.pts} pt${p.pts > 1 ? "s" : ""} each)</span></span><b>${s.per[i].s} / ${s.per[i].m}</b></div>${bar(s.per[i].s, s.per[i].m)}</div>`,
+          ).join("") +
+          `<p class="text-xs text-slate-500 mt-4">Only submitted parts are scored (${SUB_N()} of 8 submitted). Marking: Reading = Parts 1, 5, 6, 7, 8 · Use of English = Parts 2, 3, 4. Parts 1, 2, 3, 8 = 1 point per answer; Parts 4, 5, 6, 7 = 2 points per answer.</p>
+ <div class="mt-4 flex gap-2"><button onclick="modal(0)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Keep working</button><button onclick="submitAll()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Submit all parts</button></div>`;
+      }
 
-// ---------- VOCAB POPUP ----------
-function vp(e,i){e.stopPropagation();const [w,d,x]=V[i],t=$('vp'),r=e.target.getBoundingClientRect();
- t.innerHTML=`<div class="font-bold text-amber-300">${w}</div><div class="mt-0.5">${d}</div>${x?`<div class="mt-1 text-slate-300 italic">“${x}”</div>`:''}`;
- t.style.transform='none';t.style.bottom='auto';t.classList.remove('hidden');
- t.style.left=Math.max(8,Math.min(r.left,innerWidth-300))+'px';t.style.top=(r.bottom+8)+'px'}
-document.addEventListener('click',()=>$('vp').classList.add('hidden'));
+      // ---------- VOCAB POPUP ----------
+      function vp(e, i) {
+        e.stopPropagation();
+        const [w, d, x] = V[i],
+          t = $("vp"),
+          r = e.target.getBoundingClientRect();
+        t.innerHTML = `<div class="font-bold text-amber-300">${w}</div><div class="mt-0.5">${d}</div>${x ? `<div class="mt-1 text-slate-300 italic">“${x}”</div>` : ""}`;
+        t.style.transform = "none";
+        t.style.bottom = "auto";
+        t.classList.remove("hidden");
+        t.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + "px";
+        t.style.top = r.bottom + 8 + "px";
+      }
+      document.addEventListener("click", () => $("vp").classList.add("hidden"));
 
-// ---------- TIMER ----------
-let sec=5400,iv=null;
-function tick(){sec--;const m=Math.floor(sec/60),s=sec%60;$('timer').textContent=m+':'+String(s).padStart(2,'0');if(sec<=0){clearInterval(iv);iv=null;$('tbtn').textContent='▶ Start';modal(1)}}
-function tog(){if(iv){clearInterval(iv);iv=null;$('tbtn').textContent='▶ Start'}else{iv=setInterval(tick,1000);$('tbtn').textContent='⏸ Pause'}}
-render();upd();if(!RESULT_URL)$('gwarn').classList.remove('hidden');
-</script>
-</body>
+      // ---------- TIMER ----------
+      let sec = 5400,
+        iv = null;
+      function tick() {
+        sec--;
+        const m = Math.floor(sec / 60),
+          s = sec % 60;
+        $("timer").textContent = m + ":" + String(s).padStart(2, "0");
+        if (sec <= 0) {
+          clearInterval(iv);
+          iv = null;
+          $("tbtn").textContent = "▶ Start";
+          modal(1);
+        }
+      }
+      function tog() {
+        if (iv) {
+          clearInterval(iv);
+          iv = null;
+          $("tbtn").textContent = "▶ Start";
+        } else {
+          iv = setInterval(tick, 1000);
+          $("tbtn").textContent = "⏸ Pause";
+        }
+      }
+      render();
+      upd();
+      if (!RESULT_URL) $("gwarn").classList.remove("hidden");
+    </script>
+  </body>
 </html>
