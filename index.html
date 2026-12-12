@@ -13,7 +13,8 @@
 .gap{display:inline-block;min-width:2.4rem;text-align:center;font:600 12px Inter,sans-serif;background:#e0effe;color:#1e40af;border:1px solid #93c5fd;border-radius:6px;padding:0 6px}
 .gap.ok{background:#d1fae5;color:#065f46;border-color:#6ee7b7}.gap.no{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 .gb{font-family:Inter,sans-serif;font-size:14px;background:#f0f7ff;border:1px dashed #93c5fd;border-radius:10px;padding:10px 12px;color:#1e40af}
-.gb.ok{background:#ecfdf5;border-color:#6ee7b7;color:#1f2937;font-family:Lora,serif;font-size:15px}.gb.no{background:#fef2f2;border-color:#fca5a5;color:#1f2937;font-family:Lora,serif;font-size:15px}
+.gb:not(.ok):not(.no) b.pl{}.gb.ok{background:#ecfdf5;border-color:#6ee7b7;color:#1f2937;font-family:Lora,serif;font-size:15px}.gb.no{background:#fef2f2;border-color:#fca5a5;color:#1f2937;font-family:Lora,serif;font-size:15px}
+.pc{cursor:grab;transition:.15s}.pc:active{cursor:grabbing}.pc.used{opacity:.3}.pc.sel{outline:3px solid #2563eb}.gb.over{outline:3px solid #2563eb;background:#dbeafe}.gb[draggable=true]{cursor:grab}
 .kw{font:700 11px Inter,sans-serif;color:#7c3aed;letter-spacing:.04em}
 </style>
 </head>
@@ -55,8 +56,8 @@
    <div id="qs" class="space-y-4"></div>
    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
     <div class="flex gap-2">
-     <button onclick="checkPart()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">✓ Check all typed answers</button>
-     <button onclick="resetPart()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-medium">Reset part</button>
+     <button onclick="submitPart()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">✓ Submit part & show answers</button>
+     <button onclick="resetPart()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-medium">Retry part</button>
     </div><div id="next"></div>
    </div>
   </section>
@@ -174,7 +175,7 @@ Despite our fascination with the rather [[brutal|very strong and unpleasant|a br
  {n:40,q:'Which writer puts forward a different view from others about the choice of site for the building?',a:'C',ex:'C asks how keen locals are and says the central business district would have been easier. A, B and D all say the location is good.'}]},
 
 {n:7,k:'R',pts:2,title:'Learning to be an action hero',type:'sel',L:'ABCDEFG',
- ins:'<b>Part 7 · Gapped text.</b> Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph you do not need. Chosen paragraphs appear in the text on the left.',
+ ins:'<b>Part 7 · Gapped text.</b> Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph you do not need. <b>Drag each paragraph from the right into a gap in the article on the left</b> (on a phone or tablet: tap a paragraph, then tap a gap). You can drag a placed paragraph to another gap, or back to the list.',
  pars:{
  A:'‘We’ll just warm up first,’ says Steve as we enter the Muscleworks Gym in East London. Five minutes on the recumbent cycle and I’m thinking this stunt lark is a piece of cake. Then we start some strength work, vital for hanging off helicopters, leaping off walls, etc.',
  B:'It’s clear that I have some work to do before I am ready to amaze the world with my dripping physique and daredevil stunts. But I have taken one comforting piece of knowledge from my experience.',
@@ -260,9 +261,13 @@ Today, there are only a handful of traditional lacquerers. Pedro da Costa Felgue
 // fix Part 1 Q1 answer index (C = 2)
 P[0].qs[0].a=2;
 
+// ---------- TEACHER SETTINGS ----------
+// Paste your Google Apps Script web-app URL between the quotes (see setup steps). Leave empty = students can only copy their result.
+const RESULT_URL='https://script.google.com/macros/s/AKfycbyvI7vzfMHEJdo7JDWXzVlPqxbRUE1OiP6dZS1oCqpki4qJUoMPt1rWlCu6slVaDKTHcg/exec';
+
 // ---------- STATE ----------
 const Q={};P.forEach((p,i)=>p.qs.forEach(q=>{q.p=i;Q[q.n]=q}));
-const S={},C={};let cur=0,V=[];
+const S={},C={},SUB={};let cur=0,V=[];
 const $=id=>document.getElementById(id);
 const norm=s=>(s||'').toUpperCase().replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim();
 const isTxt=q=>P[q.p].type==='txt'||P[q.p].type==='tf';
@@ -273,7 +278,7 @@ function fmt(t){
  t=t.replace(/\[\[([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g,(m,w,d,e)=>{V.push([w,d,e||'']);return `<span class="v" onclick="vp(event,${V.length-1})">${w}</span>`});
  return t.split(/\n\n/).map(p=>{
   let m;
-  if(m=p.match(/^\{(\d+)\}$/))return `<div id="g${m[1]}" class="gb">Gap <b>${m[1]}</b> – choose the paragraph on the right</div>`;
+  if(m=p.match(/^\{(\d+)\}$/))return `<div id="g${m[1]}" class="gb" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,${m[1]})" onclick="tapGap(${m[1]})">${gapEmpty(m[1])}</div>`;
   if(m=p.match(/^# (.+)/s)){const [h,...r]=m[1].split('\n');return `<h3 class="font-sans text-sm font-bold uppercase tracking-wider text-brand-700 border-b border-slate-200 pb-1 pt-2">${h.length==1?'Extract '+h:h}</h3>`+(r.length?`<p>${r.join(' ')}</p>`:'')}
   return `<p>${p.replace(/\{(\d+)(?:\|([^}]+))?\}/g,(x,n,k)=>`<span id="g${n}" class="gap">${n}</span>${k?` <span class="kw">${k}</span>`:''}`)}</p>`;
  }).join('');
@@ -286,31 +291,34 @@ function render(){
  $('pkind').className='text-xs font-medium px-2.5 py-1 rounded-lg '+(p.k=='R'?'bg-emerald-50 text-emerald-700':'bg-purple-50 text-purple-700');
  $('passage').innerHTML=fmt(p.txt);$('passage').scrollTop=0;
  $('instr').innerHTML=p.ins;
- $('extra').innerHTML=p.pars?`<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Paragraphs A–G</div>`+Object.entries(p.pars).map(([k,t])=>`<div class="flex gap-2.5 text-sm font-serif"><span class="w-6 h-6 shrink-0 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center font-sans">${k}</span><span>${t}</span></div>`).join('')+'</div>':'';
+ renderPars();
  renderQs();p.qs.forEach(q=>S[q.n]!==undefined&&gapShow(q));
  $('next').innerHTML=cur<7?`<button onclick="go(${cur+1})" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Next: Part ${cur+2} →</button>`:`<button onclick="modal(1)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Finish & see score 📊</button>`;
  tabs();
 }
 function fbHtml(q){
- if(S[q.n]===undefined||C[q.n]===undefined)return '';
- const ok=C[q.n],p=P[q.p];
+ if(!SUB[q.p])return '';
+ const ok=!!C[q.n],p=P[q.p],un=S[q.n]===undefined;
  let ans=p.type==='mc'?`${L[q.a]}. ${q.o[q.a]}`:p.type==='sel'?q.a:p.type==='tf'?q.m.toUpperCase():q.a.join(' / ');
- return `<div class="mt-3 rounded-xl p-3 text-sm ${ok?'bg-emerald-50 border border-emerald-200 text-emerald-900':'bg-rose-50 border border-rose-200 text-rose-900'}"><b>${ok?'✓ Correct (+'+p.pts+')':'✗ Not quite. Answer: '+ans}</b><div class="mt-1 text-slate-700">${q.ex}</div></div>`;
+ return `<div class="mt-3 rounded-xl p-3 text-sm ${ok?'bg-emerald-50 border border-emerald-200 text-emerald-900':'bg-rose-50 border border-rose-200 text-rose-900'}"><b>${ok?'✓ Correct (+'+p.pts+')':(un?'✗ Not answered. Answer: ':'✗ Not quite. Answer: ')+ans}</b><div class="mt-1 text-slate-700">${q.ex}</div></div>`;
 }
 function qCard(q){
  const p=P[q.p],t=p.type,v=S[q.n];let body='';
  if(t==='mc'){
-  body=q.o.map((o,i)=>{const sel=v===i,done=C[q.n]!==undefined;let c='border-slate-200 hover:bg-slate-50';
-   if(sel)c=C[q.n]?'border-emerald-400 bg-emerald-50':'border-rose-400 bg-rose-50';
-   else if(done&&!C[q.n]&&i===q.a)c='border-emerald-300 bg-emerald-50/50';
+  body=q.o.map((o,i)=>{const sel=v===i,sub=SUB[q.p];let c='border-slate-200 hover:bg-slate-50';
+   if(sel)c=sub?(C[q.n]?'border-emerald-400 bg-emerald-50':'border-rose-400 bg-rose-50'):'border-brand-500 bg-brand-50';
+   else if(sub&&!C[q.n]&&i===q.a)c='border-emerald-300 bg-emerald-50/50';
    return `<button onclick="pick(${q.n},${i})" class="w-full text-left px-3 py-2 rounded-xl border text-sm flex gap-2.5 transition ${c}"><b class="w-5 shrink-0">${L[i]}</b><span>${o}</span></button>`}).join('');
   body=`<div class="${p.n==1?'grid grid-cols-2 gap-2':'space-y-2'}">${body}</div>`;
+ }else if(t==='sel'&&p.pars){
+  body=`<div class="text-sm text-slate-500">${v?'Placed: paragraph <b>'+v+'</b> ':'Drag a paragraph into gap '+q.n+' on the left.'} ${v&&!SUB[q.p]?`<button onclick="clr(${q.n});renderQs();renderPars()" class="ml-2 text-xs underline text-brand-600">remove</button>`:''}</div>`;
  }else if(t==='sel'){
   body=`<div class="flex flex-wrap gap-2">`+p.L.split('').map(l=>{const sel=v===l;let c='border-slate-200 bg-white hover:bg-slate-50';
-   if(sel)c=C[q.n]?'border-emerald-500 bg-emerald-100 text-emerald-800':'border-rose-400 bg-rose-100 text-rose-800';
+   if(sel)c=SUB[q.p]?(C[q.n]?'border-emerald-500 bg-emerald-100 text-emerald-800':'border-rose-400 bg-rose-100 text-rose-800'):'border-brand-500 bg-brand-50 text-brand-700';
+   else if(SUB[q.p]&&!C[q.n]&&l===q.a)c='border-emerald-300 bg-emerald-50 text-emerald-700';
    return `<button onclick="pick(${q.n},'${l}')" class="w-11 h-11 rounded-xl border-2 font-bold ${c}">${l}</button>`}).join('')+`</div>`;
  }else{
-  const inp=`<input id="in${q.n}" value="${v||''}" placeholder="Type your answer" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')typed(${q.n})" onchange="typed(${q.n})" class="uppercase tracking-wide border-2 border-slate-300 focus:border-brand-500 outline-none rounded-lg px-2.5 py-1.5 text-sm font-semibold ${t==='tf'?'w-full mt-2':'w-56'}">`;
+  const inp=`<input id="in${q.n}" value="${v||''}" placeholder="Type your answer" autocomplete="off" spellcheck="false" oninput="typed(${q.n})" ${SUB[q.p]?'disabled':''} class="${SUB[q.p]?(C[q.n]?'bg-emerald-50 border-emerald-400':'bg-rose-50 border-rose-400'):''} uppercase tracking-wide border-2 border-slate-300 focus:border-brand-500 outline-none rounded-lg px-2.5 py-1.5 text-sm font-semibold ${t==='tf'?'w-full mt-2':'w-56'}">`;
   body=t==='tf'?`<p class="text-sm mt-2 font-serif">${q.s2.replace('___','<span class="font-bold text-brand-600">………</span>')}</p>${inp}`:inp;
  }
  const head=t==='mc'&&q.q?`<p class="text-sm font-medium mb-2.5">${q.q}</p>`:q.q?`<p class="text-sm font-medium mb-2.5">${q.q}</p>`:'';
@@ -320,22 +328,45 @@ function qCard(q){
 function renderQs(){$('qs').innerHTML=P[cur].qs.map(qCard).join('')}
 
 // ---------- ANSWERING ----------
-function pick(n,v){const q=Q[n];S[n]=v;C[n]=P[q.p].type==='mc'?v===q.a:v===q.a;if(q.p===cur){renderQs();gapShow(q)}upd()}
-function typed(n){const q=Q[n],el=$('in'+n);if(!el||!el.value.trim()){delete S[n];delete C[n];$('fb'+n).innerHTML='';upd();return}
- S[n]=el.value.trim();C[n]=q.a.includes(norm(S[n]));$('fb'+n).innerHTML=fbHtml(q);gapShow(q);upd()}
-function checkPart(){P[cur].qs.forEach(q=>{if(isTxt(q)&&$('in'+q.n))typed(q.n)});toast()}
-function toast(){const a=P[cur].qs.filter(q=>S[q.n]!==undefined).length;if(a<P[cur].qs.length){const t=$('vp');t.innerHTML='💡 '+a+' of '+P[cur].qs.length+' answered in this part.';t.style.left='50%';t.style.bottom='20px';t.style.top='auto';t.style.transform='translateX(-50%)';t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}}
-function resetPart(){P[cur].qs.forEach(q=>{delete S[q.n];delete C[q.n]});render();upd()}
+function pick(n,v){const q=Q[n],p=P[q.p];if(p.pars)p.qs.forEach(o=>{if(o.n!==n&&S[o.n]===v)clr(o.n)});if(SUB[q.p])return;S[n]=v;if(q.p===cur){renderQs();gapShow(q);if(p.pars)renderPars()}upd()}
+let selP=null;
+const gapEmpty=n=>`Gap <b>${n}</b> – drop a paragraph here`;
+function clr(n){if(SUB[Q[n].p])return;delete S[n];delete C[n];const g=$('g'+n);if(g&&P[Q[n].p].pars){g.className='gb';g.draggable=false;g.innerHTML=gapEmpty(n)}upd()}
+function drop(e,n){e.preventDefault();if(SUB[cur])return;e.currentTarget.classList.remove('over');const l=e.dataTransfer.getData('text/plain');if(/^[A-G]$/.test(l))pick(n,l)}
+function tapGap(n){if(selP&&!SUB[cur]){const l=selP;selP=null;pick(n,l)}}
+function tapPar(l){selP=selP===l?null:l;renderPars()}
+function dragPar(e,l){e.dataTransfer.setData('text/plain',l);e.dataTransfer.effectAllowed='move'}
+function bankDrop(e){e.preventDefault();if(SUB[cur])return;const l=e.dataTransfer.getData('text/plain');P[cur].qs.forEach(q=>{if(S[q.n]===l)clr(q.n)});renderQs();renderPars()}
+function renderPars(){const p=P[cur];if(!p.pars){$('extra').innerHTML='';return}
+ const used=new Set(p.qs.map(q=>S[q.n]).filter(Boolean));
+ $('extra').innerHTML=`<div ondragover="event.preventDefault()" ondrop="bankDrop(event)" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Paragraphs A–G · drag to the gaps on the left</div>`+Object.entries(p.pars).map(([k,t])=>`<div draggable="true" ondragstart="dragPar(event,'${k}')" onclick="tapPar('${k}')" class="pc flex gap-2.5 text-sm font-serif rounded-xl border border-slate-200 p-2.5 bg-slate-50 hover:bg-white ${used.has(k)?'used':''} ${selP===k?'sel':''}"><span class="w-6 h-6 shrink-0 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center font-sans">${k}</span><span>${t}</span></div>`).join('')+'</div>'}
+function typed(n){const q=Q[n],el=$('in'+n);if(SUB[q.p]||!el)return;if(!el.value.trim())delete S[n];else S[n]=el.value.trim();const g=$('g'+n);if(g)S[n]===undefined?(g.textContent=n):gapShow(q);upd()}
+function submitPart(i=cur){const p=P[i];p.qs.forEach(q=>{const v=S[q.n];C[q.n]=v===undefined?false:isTxt(q)?q.a.includes(norm(v)):v===q.a});SUB[i]=true;if(i===cur)render();upd()}
+function resetPart(){P[cur].qs.forEach(q=>{delete S[q.n];delete C[q.n]});delete SUB[cur];render();upd()}
 function gapShow(q){const g=$('g'+q.n);if(!g)return;const p=P[q.p],v=S[q.n];if(v===undefined)return;
- const ok=C[q.n]?'ok':'no';
- if(p.pars){g.className='gb '+ok;g.innerHTML=`<b class="font-sans text-xs">${q.n} · ${v}</b> ${p.pars[v]}`}
- else{g.className='gap '+ok;g.textContent=p.type==='mc'?q.o[v]:v.toUpperCase()}}
+ const ok=SUB[q.p]?(C[q.n]?'ok':'no'):'sel';
+ if(p.pars){g.className='gb '+(ok=='sel'?'':ok);g.draggable=!SUB[q.p];g.ondragstart=e=>dragPar(e,v);g.innerHTML=`<b class="font-sans text-xs">${q.n} · ${v}</b> ${p.pars[v]}`}
+ else{g.className='gap '+(ok=='sel'?'':ok);g.textContent=p.type==='mc'?q.o[v]:v.toUpperCase()}}
 
 // ---------- SCORES ----------
 function stats(){let r=0,u=0,rm=0,um=0,a=0;const per=P.map(p=>{let s=0,d=0;p.qs.forEach(q=>{if(S[q.n]!==undefined)d++;if(C[q.n])s+=p.pts});const m=p.qs.length*p.pts;if(p.k=='R'){r+=s;rm+=m}else{u+=s;um+=m}a+=d;return{s,m,d,t:p.qs.length}});return{r,u,rm,um,a,per}}
 function upd(){const s=stats();$('ans').textContent=s.a;$('sc').textContent=(s.r+s.u)+' / '+(s.rm+s.um);tabs()}
-function tabs(){const s=stats();$('tabs').innerHTML=P.map((p,i)=>`<button onclick="go(${i})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 ${i===cur?'bg-brand-600 text-white shadow-sm':'bg-slate-100 text-slate-700 hover:bg-slate-200'}"><span>Part ${p.n}</span><span class="text-[10px] px-1.5 py-0.5 rounded ${p.k=='R'?'bg-emerald-100 text-emerald-800':'bg-purple-100 text-purple-800'}">${p.k=='R'?'R':'UoE'}</span><span class="px-1.5 py-0.5 text-[11px] rounded-md ${i===cur?'bg-white/20':'bg-slate-200'}">${s.per[i].d}/${s.per[i].t}</span></button>`).join('')}
+function tabs(){const s=stats();$('tabs').innerHTML=P.map((p,i)=>`<button onclick="go(${i})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 ${i===cur?'bg-brand-600 text-white shadow-sm':'bg-slate-100 text-slate-700 hover:bg-slate-200'}"><span>Part ${p.n}${SUB[i]?' ✓':''}</span><span class="text-[10px] px-1.5 py-0.5 rounded ${p.k=='R'?'bg-emerald-100 text-emerald-800':'bg-purple-100 text-purple-800'}">${p.k=='R'?'R':'UoE'}</span><span class="px-1.5 py-0.5 text-[11px] rounded-md ${i===cur?'bg-white/20':'bg-slate-200'}">${s.per[i].d}/${s.per[i].t}</span></button>`).join('')}
 function go(i){cur=i;render();window.scrollTo({top:0,behavior:'smooth'})}
+let NAME='',SENT=false;
+function resultData(){const s=stats();return{date:new Date().toISOString(),name:NAME.trim(),minutes:Math.round((5400-sec)/60),reading:s.r,readingMax:s.rm,uoe:s.u,uoeMax:s.um,total:s.r+s.u,totalMax:s.rm+s.um,parts:s.per.map(x=>x.s),answers:JSON.stringify(S)}}
+function say(t,c){$('sendmsg').className='mt-2 text-sm '+c;$('sendmsg').innerHTML=t}
+function sendResult(){
+ if(!NAME.trim()){say('Please type your name first.','text-rose-600');return}
+ P.forEach((p,i)=>{if(!SUB[i])submitPart(i)});
+ const d=resultData();
+ if(!RESULT_URL){const t=`C1 Reading & Use of English – Test 1\nName: ${d.name}\nReading: ${d.reading}/${d.readingMax}\nUse of English: ${d.uoe}/${d.uoeMax}\nTotal: ${d.total}/${d.totalMax}\nParts 1–8: ${d.parts.join(', ')}`;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say('✓ Result copied. Paste it into a message to your teacher.','text-emerald-700'),()=>say('<pre class="whitespace-pre-wrap bg-slate-100 rounded-lg p-2 text-xs">'+t+'</pre>Copy this and send it to your teacher.','text-slate-700'));return}
+ say('Sending…','text-slate-500');
+ fetch(RESULT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+ .then(()=>{SENT=true;say('✓ Result sent to your teacher. Well done, '+d.name+'!','text-emerald-700');$('sendbtn').disabled=true;$('sendbtn').classList.add('opacity-50')})
+ .catch(()=>say('Could not send (check your internet connection) – try again.','text-rose-600'))}
+const SUB_N=()=>Object.keys(SUB).length;
 function modal(o){$('modal').classList.toggle('hidden',!o);if(!o)return;const s=stats(),pc=(a,b)=>b?Math.round(a/b*100):0;
  const bar=(a,b)=>`<div class="h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-brand-600" style="width:${pc(a,b)}%"></div></div>`;
  $('mbody').innerHTML=`<div class="grid grid-cols-3 gap-3 mb-5 text-center">
@@ -343,8 +374,8 @@ function modal(o){$('modal').classList.toggle('hidden',!o);if(!o)return;const s=
  <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3"><div class="text-xs font-semibold text-purple-700">✍️ Use of English</div><div class="text-2xl font-bold">${s.u}<span class="text-sm text-slate-500"> / ${s.um}</span></div></div>
  <div class="rounded-2xl bg-brand-50 border border-brand-100 p-3"><div class="text-xs font-semibold text-brand-700">Total</div><div class="text-2xl font-bold">${s.r+s.u}<span class="text-sm text-slate-500"> / ${s.rm+s.um}</span></div><div class="text-xs">${pc(s.r+s.u,s.rm+s.um)}%</div></div></div>`+
  P.map((p,i)=>`<div class="mb-3"><div class="flex justify-between text-sm"><span><b>Part ${p.n}</b> · ${p.title} <span class="text-xs text-slate-500">(${p.k=='R'?'Reading':'UoE'}, ${p.pts} pt${p.pts>1?'s':''} each)</span></span><b>${s.per[i].s} / ${s.per[i].m}</b></div>${bar(s.per[i].s,s.per[i].m)}</div>`).join('')+
- `<p class="text-xs text-slate-500 mt-4">Marking: Reading = Parts 1, 5, 6, 7, 8 · Use of English = Parts 2, 3, 4. Parts 1, 2, 3, 8 = 1 point per answer; Parts 4, 5, 6, 7 = 2 points per answer.</p>
- <div class="mt-4 flex gap-2"><button onclick="modal(0)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Keep working</button><button onclick="if(confirm('Reset everything?'))location.reload()" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Restart test</button></div>`}
+ `<div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4"><div class="font-semibold text-sm mb-2">Send my result to my teacher</div><div class="flex flex-wrap gap-2"><input value="${NAME.replace(/"/g,'&quot;')}" oninput="NAME=this.value" placeholder="Your full name" class="flex-1 min-w-[10rem] border-2 border-slate-300 focus:border-brand-500 outline-none rounded-lg px-3 py-2 text-sm"><button id="sendbtn" onclick="sendResult()" ${SENT?'disabled':''} class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold ${SENT?'opacity-50':''}">${RESULT_URL?'📤 Send result':'📋 Copy my result'}</button></div><div id="sendmsg" class="mt-2 text-sm text-slate-500">Sending will also mark any parts you have not submitted yet.</div></div>`+`<p class="text-xs text-slate-500 mt-4">Only submitted parts are scored (${SUB_N()} of 8 submitted). Marking: Reading = Parts 1, 5, 6, 7, 8 · Use of English = Parts 2, 3, 4. Parts 1, 2, 3, 8 = 1 point per answer; Parts 4, 5, 6, 7 = 2 points per answer.</p>
+ <div class="mt-4 flex gap-2"><button onclick="modal(0)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold">Keep working</button><button onclick="P.forEach((p,i)=>submitPart(i));modal(1)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Submit all parts</button><button onclick="if(confirm('Reset everything?'))location.reload()" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Restart test</button></div>`}
 
 // ---------- VOCAB POPUP ----------
 function vp(e,i){e.stopPropagation();const [w,d,x]=V[i],t=$('vp'),r=e.target.getBoundingClientRect();
